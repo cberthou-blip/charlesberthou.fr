@@ -141,6 +141,29 @@ dd { margin: 0; }
   .guide-intro { margin-bottom: 1rem; line-height: 1.4; }
   .hero-actions { gap: 0; }
 }
+/* Les couvertures de la série ont un dessin plein et un titre calibré sur deux lignes. */
+.guide-hero[data-title] {
+  container-type: inline-size;
+  grid-template-columns: 46% 52%;
+  justify-content: space-between;
+}
+.guide-hero[data-title] h1 {
+  max-width: none; font-size: min(var(--desktop-size), 8rem);
+  line-height: .96; overflow-wrap: normal;
+}
+.guide-hero[data-title="court"] { --desktop-size: 9.85cqi; --mobile-size: 20cqi; }
+.guide-hero[data-title="moyen"] { --desktop-size: 8.85cqi; --mobile-size: 18cqi; }
+.guide-hero[data-title="long"] { --desktop-size: 7.85cqi; --mobile-size: 16cqi; }
+@media (min-width: 761px) {
+  .guide-hero[data-title] .guide-art { width: 100%; }
+}
+@media (max-width: 760px) {
+  .guide-hero[data-title] .guide-heading { width: 100%; }
+  .guide-hero[data-title] h1 {
+    font-size: clamp(2.5rem, min(var(--mobile-size), 9svh), 5.25rem);
+    max-width: 5.9em; margin-inline: auto;
+  }
+}
 @media print {
   .guide-art, .hero-actions, .resource-prompt button, .guide-navigation { display: none; }
   .guide-hero, .guide-method { display: block; }

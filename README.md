@@ -80,7 +80,9 @@ Les récits distinguent les réalisations de Charles, les adaptations destinées
 
 ## Présentation et accessibilité
 
-La palette et les polices locales Libre Caslon Display et DM Sans constituent la direction artistique du site. Leurs licences sont conservées dans `assets/passage/`. Le catalogue reste textuel, avec des pictogrammes décoratifs locaux. Seul le guide des courses utilise la couverture illustrée de `templates/guide-illustre.html` et `assets/passage/guide-illustre.css`. Les deux images WebP sont locales. Le champ `updated` d’un guide permet de dater sa révision indépendamment des autres.
+La palette et les polices locales Libre Caslon Display et DM Sans constituent la direction artistique du site. Leurs licences sont conservées dans `assets/passage/`. Le catalogue reste textuel, avec des pictogrammes décoratifs locaux. Les dix guides utilisent `templates/guide-illustre.html` et `assets/passage/guide-illustre.css`. Chaque couverture dispose de deux images WebP locales de 1 391 et 720 pixels de large. Le champ `updated` d’un guide permet de dater sa révision indépendamment des autres.
+
+Dans `cover`, `checks_title` nomme la rubrique de vérification. Le réglage facultatif `title_size` (court, moyen ou long) adapte le titre et réserve une colonne au dessin. Par défaut, la précaution éventuelle est visible dès le début de la méthode et les conditions d’accès figurent dans les outils. Choisir `access_first` pour présenter d’emblée les conditions d’accès lorsqu’elles contiennent déjà cette précaution. En l’absence de prolongement, le dernier volet présente le conseil du guide.
 
 Le site fonctionne sans bibliothèque d’interface, traceur, formulaire ni contenu tiers intégré. Les articles et les guides sont lisibles sans JavaScript. Les interactions possèdent des états de focus, les retours de copie sont annoncés et les animations respectent la préférence de mouvement réduit.
 

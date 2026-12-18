@@ -1,5 +1,5 @@
 <article class="resource-entry guide-document" id="$prefix" aria-labelledby="$prefix-title">
-  <header class="guide-hero">
+  <header class="guide-hero"$title_size>
    <div class="guide-heading">
     <p class="eyebrow">Guide $number / $total</p>
     <h1 id="$prefix-title">$title<span aria-hidden="true">.</span></h1>
@@ -20,14 +20,14 @@
    <section class="guide-setup" aria-labelledby="$prefix-start">
     <p class="eyebrow">La méthode</p>
     <h2 id="$prefix-start">Pour démarrer</h2>
-    <p id="$prefix-access">$access</p>
+    <p id="$prefix-access">$start_note</p>
     <details>
      <summary>Ce qu’il faut préparer</summary>
      <p>$where</p>
      <ul id="$prefix-prepare">$preparation</ul>
     </details>
     <details id="$prefix-tools">
-     <summary>Les outils et leurs accès</summary>
+     <summary>Les outils et leurs accès</summary>$access_detail
      <dl>$tools</dl>
     </details>
     <details id="$prefix-first-step">
@@ -54,12 +54,11 @@
   </section>
   <div class="guide-notes">
    <details id="$prefix-checks">
-    <summary>Avant de valider la commande</summary>
-    <ul>$checks</ul>
+    <summary>$checks_title</summary>
+    <ul>$checks</ul>$links
    </details>
    <details id="$prefix-extension">
-    <summary>$extension_title</summary>
-    <p>$extension</p>
+    <summary>$extension_title</summary>$extension
     <p>$tip</p>
    </details>
   </div>

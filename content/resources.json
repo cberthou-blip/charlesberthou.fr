@@ -10,7 +10,9 @@
         "closing": "Je vérifie, je valide et je paie.",
         "src": "/assets/resources/panier-drive.webp",
         "small": "/assets/resources/panier-drive-720.webp",
-        "alt": "Un panier de drive rempli sur ordinateur, en attente de validation."
+        "alt": "Un panier de drive rempli sur ordinateur, en attente de validation.",
+        "checks_title": "Avant de valider la commande",
+        "access_first": true
       },
       "published": true,
       "kind": "usage",
@@ -101,6 +103,16 @@
     },
     {
       "slug": "transmettre-memoire-familiale",
+      "updated": "2026-12-18",
+      "cover": {
+        "intro": "Avec l’IA, j’ai croisé des témoignages et des documents d’archives pour raconter l’histoire de ma famille.",
+        "closing": "J’en ai fait un livre illustré de 88 pages.",
+        "src": "/assets/resources/livre-famille.webp",
+        "small": "/assets/resources/livre-famille-720.webp",
+        "alt": "Un livre de famille ouvert sur des portraits et une maison, entouré de photos anciennes.",
+        "title_size": "moyen",
+        "checks_title": "Avant de faire imprimer le livre"
+      },
       "published": true,
       "kind": "usage",
       "icon": "book-open",
@@ -192,6 +204,16 @@
     },
     {
       "slug": "creer-bande-dessinee-ia",
+      "updated": "2026-12-18",
+      "cover": {
+        "intro": "Avec l’IA, j’ai créé un album de dix planches en gardant les mêmes personnages d’une scène à l’autre.",
+        "closing": "Je peux corriger une réplique sans redessiner la case.",
+        "src": "/assets/resources/planches-bd.webp",
+        "small": "/assets/resources/planches-bd-720.webp",
+        "alt": "Deux planches racontent le voyage en montgolfière d’un renard.",
+        "title_size": "long",
+        "checks_title": "Avant d’exporter l’album"
+      },
       "published": true,
       "kind": "usage",
       "icon": "messages-square",
@@ -273,6 +295,16 @@
     },
     {
       "slug": "reduire-depenses-energetiques",
+      "updated": "2026-12-18",
+      "cover": {
+        "intro": "À partir de mes factures, l’IA a calculé ce que j’aurais payé chez d’autres fournisseurs pour la même consommation.",
+        "closing": "J’ai changé de fournisseur. Les économies restent à vérifier.",
+        "src": "/assets/resources/offres-energie.webp",
+        "small": "/assets/resources/offres-energie-720.webp",
+        "alt": "Deux offres d’électricité à côté d’une maison et de son compteur.",
+        "title_size": "long",
+        "checks_title": "Avant de changer de fournisseur"
+      },
       "published": true,
       "kind": "usage",
       "icon": "zap",
@@ -362,6 +394,16 @@
     },
     {
       "slug": "experiences-familiales-sur-mesure",
+      "updated": "2026-12-18",
+      "cover": {
+        "intro": "Pendant nos vacances, l’IA m’a proposé des sorties adaptées à l’âge des enfants, aux trajets et à la météo.",
+        "closing": "On a ajusté le programme au rythme de chacun.",
+        "src": "/assets/resources/carnet-vacances.webp",
+        "small": "/assets/resources/carnet-vacances-720.webp",
+        "alt": "Une carte dépliée avec un itinéraire côtier, un phare et des jumelles.",
+        "title_size": "court",
+        "checks_title": "Avant de partir en famille"
+      },
       "published": true,
       "kind": "usage",
       "icon": "users-round",
@@ -446,6 +488,16 @@
     },
     {
       "slug": "assistant-personnel-sante",
+      "updated": "2026-12-18",
+      "cover": {
+        "intro": "L’IA m’a aidé à résumer mes bilans, à retracer l’évolution de mes symptômes et à préparer mes questions.",
+        "closing": "J’en discute ensuite avec mon médecin.",
+        "src": "/assets/resources/consultation.webp",
+        "small": "/assets/resources/consultation-720.webp",
+        "alt": "Une liste de questions, un dossier médical et un stéthoscope.",
+        "title_size": "court",
+        "checks_title": "Avant le rendez-vous"
+      },
       "published": true,
       "kind": "usage",
       "icon": "heart-pulse",
@@ -544,6 +596,16 @@
     },
     {
       "slug": "comprendre-finances-foyer",
+      "updated": "2026-12-18",
+      "cover": {
+        "intro": "De l’achat d’un bien locatif à la revente de ma voiture, l’IA m’a aidé à chiffrer plusieurs scénarios.",
+        "closing": "Je compare leur effet sur mon budget mensuel.",
+        "src": "/assets/resources/budget-foyer.webp",
+        "small": "/assets/resources/budget-foyer-720.webp",
+        "alt": "Un cahier de budget ouvert sur deux projets, une maison et une voiture.",
+        "title_size": "long",
+        "checks_title": "Avant de prendre une décision financière"
+      },
       "published": true,
       "kind": "usage",
       "icon": "wallet",
@@ -640,6 +702,16 @@
     },
     {
       "slug": "creer-application-personnelle",
+      "updated": "2026-12-18",
+      "cover": {
+        "intro": "Je voulais classer mes films, mes séries et mes BD selon mes propres critères. Avec l’IA, j’ai créé mon application.",
+        "closing": "Je l’ai installée sur mon iPhone, sans Mac.",
+        "src": "/assets/resources/appli-collection.webp",
+        "small": "/assets/resources/appli-collection-720.webp",
+        "alt": "Un téléphone affiche une collection de films et de BD à côté d’une bobine de cinéma.",
+        "title_size": "court",
+        "checks_title": "Avant de mettre l’application à jour"
+      },
       "published": true,
       "kind": "usage",
       "icon": "smartphone",
@@ -732,6 +804,16 @@
     },
     {
       "slug": "mettre-decisions-epreuve",
+      "updated": "2026-12-18",
+      "cover": {
+        "intro": "Avant de décider, je demande à une même IA de jouer cinq rôles et de confronter leurs arguments.",
+        "closing": "Je regarde où les avis divergent, puis je tranche.",
+        "src": "/assets/resources/conseil-prive.webp",
+        "small": "/assets/resources/conseil-prive-720.webp",
+        "alt": "Cinq fauteuils entourent une table où une question est posée.",
+        "title_size": "moyen",
+        "checks_title": "Avant de trancher"
+      },
       "published": true,
       "kind": "usage",
       "icon": "scale",
@@ -817,6 +899,16 @@
     },
     {
       "slug": "intermediaire-ia-pour-mes-mails",
+      "updated": "2026-12-18",
+      "cover": {
+        "intro": "J’ai reçu un devis d’assurance. L’IA a comparé les garanties à celles de mes contrats et préparé une réponse.",
+        "closing": "Je garde la main sur l’envoi.",
+        "src": "/assets/resources/suivi-mails.webp",
+        "small": "/assets/resources/suivi-mails-720.webp",
+        "alt": "Un devis d’assurance sort d’une enveloppe, à côté d’un brouillon de réponse.",
+        "title_size": "long",
+        "checks_title": "Avant d’envoyer la réponse"
+      },
       "published": true,
       "kind": "usage",
       "icon": "mail-search",

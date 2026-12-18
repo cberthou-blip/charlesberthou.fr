@@ -245,6 +245,35 @@ class ResourcesTest(unittest.TestCase):
         for internal in ('État interne', 'Résultat final visé', 'Précision interne', 'Mission pour Work'):
             self.assertNotIn(internal, page)
 
+    def test_illustrated_guides_preserve_instructions_links_and_cautions(self):
+        data = json.loads((ROOT / 'content/resources.json').read_text(encoding='utf-8'))
+        _, published = resources.validate(data, ROOT)
+        guides = resources.ordered_usages(published)
+        outputs = build.build()
+        self.assertEqual(len({item['cover']['src'] for item in guides}), len(guides))
+        for index, item in enumerate(guides, 1):
+            with self.subTest(guide=item['slug']):
+                page = outputs[resources.path(item).lstrip('/') + 'index.html']
+                guide = item['guide']
+                doc = Document(page)
+                self.assertIn(f'Guide {index:02} / {len(guides):02}', page)
+                self.assertIn(escape(item['cover']['checks_title']), page)
+                self.assertIn(escape(item['tips'][0]), page)
+                self.assertIn(escape(item['quick_start']), page)
+                for check in guide['checks']:
+                    self.assertIn(escape(check), page)
+                if 'extension' in guide:
+                    self.assertIn(escape(guide['extension']), page)
+                else:
+                    self.assertIn('<summary>Mon conseil</summary>', page)
+                    self.assertNotIn('<p></p>', page)
+                if item.get('caution') and not item['cover'].get('access_first'):
+                    self.assertIn(escape(item['caution']), page)
+                for link in guide['tools'] + item.get('links', []):
+                    if 'url' in link:
+                        self.assertIn(link['url'], doc.links)
+                self.assertIn(resources.path(guides[index % len(guides)]), doc.links)
+
     def test_navigation_only_lists_published_sections_and_cards_escape_text(self):
         item = {**self.item, 'catalog_title': 'Lire <ici>', 'catalog_outcome': 'A & B'}
         self.assertEqual(resources.catalog_nav([]), '')

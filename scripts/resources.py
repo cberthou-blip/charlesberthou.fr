@@ -160,10 +160,12 @@ def validate(data, root):
             cover = item['cover']
             if (not isinstance(cover, dict) or not item.get('guide') or not item.get('catalog_title')
                     or len(item.get('prompts', [])) != 1 or not item['guide'].get('start')
-                    or not item.get('quick_start') or not item['guide'].get('extension')
+                    or not item.get('quick_start')
                     or len(item.get('tips', [])) != 1):
                 raise ValueError(f'Guide illustré incomplet : {slug}')
-            for field in ('intro', 'closing', 'alt'):
+            if 'title_size' in cover and cover['title_size'] not in ('court', 'moyen', 'long'):
+                raise ValueError(f'Longueur du titre non reconnue : {slug}')
+            for field in ('intro', 'closing', 'alt', 'checks_title'):
                 text(cover.get(field), 'cover.' + field)
             for field in ('src', 'small'):
                 src = resource_url(cover.get(field), root)
@@ -235,16 +237,23 @@ def render_illustrated(item, asset, template, byline, number, total):
         f'<li><details{" open" if i == 1 else ""}><summary><span aria-hidden="true">{i:02}</span>'
         f'{escape(step["title"])}</summary><p>{escape(step["text"])}</p></details></li>'
         for i, step in enumerate(guide['steps'], 1))
+    # La précaution reste visible. Les modalités de connexion sont alors dans les outils.
+    access = escape(guide['start']['access'])
+    caution = '' if cover.get('access_first') else escape(item.get('caution', ''))
+    extension = guide.get('extension')
     return template.substitute(
         prefix='resource-' + item['slug'], number=f'{number:02}', total=f'{total:02}',
+        title_size=f' data-title="{cover["title_size"]}"' if 'title_size' in cover else '',
         title=escape(item['catalog_title']), intro=escape(cover['intro']), closing=escape(cover['closing']),
         image=escape(asset(cover['src'])), small=escape(asset(cover['small'])), alt=escape(cover['alt']),
         arrow=render_icon('arrow-right', 'action-icon'), copy=render_icon('copy', 'action-icon'),
-        where=escape(guide['start']['where']), access=escape(guide['start']['access']),
+        where=escape(guide['start']['where']), start_note=caution or access,
+        access_detail=f'\n     <p>{access}</p>' if caution else '',
         preparation=list_items(guide['preparation']), tools=render_tools(guide), steps=steps,
         quick_start=escape(item['quick_start']), checks=list_items(guide['checks']),
-        extension_title=escape(guide.get('extension_title', 'Pour poursuivre')),
-        extension=escape(guide['extension']), tip=escape(item['tips'][0]),
+        checks_title=escape(cover['checks_title']), links=render_links(item.get('links')),
+        extension_title=escape(guide.get('extension_title', 'Pour poursuivre') if extension else 'Mon conseil'),
+        extension=f'\n    <p>{escape(extension)}</p>' if extension else '', tip=escape(item['tips'][0]),
         prompt_title=escape(prompt['title']), prompt=escape(prompt['text']), byline=byline)
 
 
