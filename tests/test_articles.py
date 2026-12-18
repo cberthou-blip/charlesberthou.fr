@@ -51,9 +51,15 @@ class ArticleTests(unittest.TestCase):
         sitemap = ET.fromstring(self.outputs['sitemap.xml'])
         urls = {element.text for element in sitemap.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
         self.assertIn(articles.ARCHIVE_URL, urls)
+        recent = sorted(self.editions, key=lambda e: e['date'], reverse=True)[:4]
+        self.assertEqual([href for href in home.links if href.startswith('/articles/') and href != '/articles/'],
+                         [articles.path(e) for e in recent])
+        schema = json.loads(self.outputs['index.html'].split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0])
+        items = schema['@graph'][0]['mainEntity']['itemListElement']
+        self.assertEqual([node['item']['url'] for node in items],
+                         [articles.SITE_URL + articles.path(e) for e in recent])
         for e in self.editions:
             self.assertIn(articles.path(e), archive.links)
-            self.assertIn(articles.path(e), home.links)
             self.assertIn(articles.SITE_URL + articles.path(e), urls)
         for path, page in self.outputs.items():
             if path == 'index.html' or path.startswith('articles/'):
@@ -61,6 +67,32 @@ class ArticleTests(unittest.TestCase):
                     if tag == 'a' and attrs.get('href', '').startswith('/articles/'):
                         self.assertNotIn('target', attrs)
         self.assertIn('href="/articles/humanite/"', self.outputs['articles/progres/index.html'])
+
+    def test_reading_times_byline_brand_and_precise_returns(self):
+        archive = self.outputs['articles/index.html']
+        home = self.outputs['index.html']
+        self.assertIn('class="journal-name"', archive)
+        self.assertIn('href="/ressources/organiser-repas-courses/"', home)
+        self.assertIn('id="home-resources-title"', home)
+        paths = {articles.path(e) for e in self.editions}
+        for e in self.editions:
+            with self.subTest(slug=e['slug']):
+                page = self.outputs[articles.path(e).lstrip('/') + 'index.html']
+                anchor = 'edition-' + e['slug']
+                self.assertIn(anchor, Document(archive).ids)
+                self.assertEqual(Document(page).links.count('/articles/#' + anchor), 2)
+                self.assertIn('class="journal-name"', page)
+                self.assertIn('class="article-byline"><span>Charles Berthou</span>', page)
+                self.assertEqual('Mis à jour le <time' in page, e['date'] != e['integrated'])
+                minutes = articles.load(e, ROOT, paths)['minutes']
+                for listing in (archive, home):
+                    if articles.path(e) in Document(listing).links:
+                        card = listing.split('href="' + articles.path(e) + '"', 1)[1].split('</a>', 1)[0]
+                        self.assertIn(f'· {minutes} min', card)
+                if 'related_guide' in e:
+                    self.assertIn('/ressources/' + e['related_guide'] + '/', Document(page).links)
+                else:
+                    self.assertNotIn('class="guide-teaser"', page)
 
     def test_article_loader_refuses_missing_text_and_active_content(self):
         with tempfile.TemporaryDirectory() as directory:

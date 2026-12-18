@@ -78,35 +78,53 @@ def link(url, text, classes='text-link'):
     return f'<a class="{classes}" href="{escape(url)}" target="_blank" rel="noopener noreferrer" aria-describedby="external-note">{escape(text)} {ARROW}</a>'
 
 
-def render_feature(e):
+def reading_link(minutes):
+    return (f'<span>Lire l’article <span class="read-time">· {minutes} min</span></span> '
+            f'{INTERNAL_ARROW}')
+
+
+def render_feature(e, minutes):
     return f'''<article class="feature">
    <a class="feature-link" href="{articles.path(e)}" aria-labelledby="latest-title latest-read">
     <div class="feature-image">{image_tag(e, True)}</div>
-    <div class="feature-copy"><p class="eyebrow">{escape(e['theme'])}</p><h2 id="latest-title">{escape(e['title'])}</h2><p>{escape(e['summary'])}</p><span class="text-link" id="latest-read">Lire l’article {INTERNAL_ARROW}</span></div>
+    <div class="feature-copy"><p class="eyebrow">{escape(e['theme'])}</p><h2 id="latest-title">{escape(e['title'])}</h2><p>{escape(e['summary'])}</p><span class="text-link" id="latest-read">{reading_link(minutes)}</span></div>
    </a>
   </article>'''
 
 
-def render_card(e, heading='h3'):
+def render_card(e, minutes, heading='h3'):
     prefix = 'edition-' + e['slug']
-    return f'''<article class="edition">
+    return f'''<article class="edition" id="{prefix}">
   <a class="edition-link" href="{articles.path(e)}" aria-labelledby="{prefix}-title {prefix}-read">
    <div class="edition-image">{image_tag(e)}</div>
    <div class="edition-meta"><span>{escape(e['theme'])}</span><time datetime="{e['date']}">{date_label(e['date'])}</time></div>
    <{heading} id="{prefix}-title">{escape(e['title'])}</{heading}>
    <p>{escape(e['summary'])}</p>
-   <span class="read-link" id="{prefix}-read">Lire l’article {INTERNAL_ARROW}</span>
+   <span class="read-link" id="{prefix}-read">{reading_link(minutes)}</span>
   </a>
  </article>'''
 
 
-def render_resources_feature(published):
-    if not any(item.get('kind', 'usage') == 'usage' for item in published):
+def guide_teaser(item, heading_id):
+    cover = item.get('cover')
+    image = (f'<img src="{escape(asset(cover["small"]))}" alt="" width="720" height="585" '
+             'loading="lazy" decoding="async">') if cover else ''
+    title = escape(item.get('catalog_title', item['title']))
+    outcome = escape(item.get('catalog_outcome', item['summary']))
+    return f'''<a class="guide-teaser" href="{resources.path(item)}">
+   {image}
+   <div><span class="eyebrow">En pratique</span>
+    <h2 id="{heading_id}">{title} {INTERNAL_ARROW}</h2><p>{outcome}</p>
+   </div>
+  </a>'''
+
+
+def render_resources_feature(usages):
+    if not usages:
         return ''
-    return '''<section class="home-resources shell" aria-labelledby="home-resources-title">
-  <div class="home-resources-copy"><h2 id="home-resources-title">Des projets menés avec l’IA</h2>
-   <p>Préparer un panier de courses, mener une enquête familiale, créer une application : mes expériences, avec les étapes, les outils et les prompts pour les adapter.</p></div>
-  <a class="button" href="/ressources/">Explorer les ressources <span class="arrow" aria-hidden="true">→</span></a>
+    return f'''<section class="home-resources shell" aria-labelledby="home-resources-title">
+  {guide_teaser(usages[0], 'home-resources-title')}
+  <a class="text-link" href="/ressources/">Toutes les ressources {INTERNAL_ARROW}</a>
  </section>'''
 
 
@@ -128,10 +146,15 @@ def render_page(content, *, head, title, description, canonical, robots,
     structured = '' if schema is None else '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
     articles_current = ' aria-current="' + article_section + '"' if article_section else ''
     resources_current = ' aria-current="page"' if resource_page else ''
+    editorial = article_section or canonical == articles.SITE_URL + '/'
+    brand = ('<span class="journal-name">Le Passage <em>IA.</em></span>' if article_section
+             else f'<span>{escape(author["name"])}</span>')
+    brand_label = 'Le Passage IA, accueil' if article_section else escape(author['name']) + ', accueil du Passage IA'
     primary_links = guide_back or (f'<a href="/articles/"{articles_current}>Articles</a>\n'
                                   f'  <a href="/ressources/"{resources_current}>Ressources</a>')
     return Template((ROOT / 'templates/page.html').read_text(encoding='utf-8')).substitute(
         head=head, title=escape(title), description=escape(description),
+        header_class=' editorial-header' if editorial else '', brand=brand, brand_label=brand_label,
         canonical=escape(canonical), robots=robots, structured_data=structured,
         scripts=scripts, content=content, author_name=escape(author['name']), year=year,
         resources_current=resources_current, articles_current=articles_current, primary_links=primary_links,
@@ -176,8 +199,10 @@ def build():
     internal_paths = {articles.path(e) for e in editions}
     bodies = {e['slug']: articles.load(e, ROOT, internal_paths) for e in editions}
     references = {e['slug']: articles.sources(e) for e in editions}
-    visible = editions
+    visible = editions[:4]
     latest = visible[0]
+    usages = resources.ordered_usages(published)
+    guides_by_slug = {item['slug']: item for item in usages}
     site_description = 'Des réflexions sur l’intelligence artificielle, le travail et la société, et des usages expliqués pas à pas. Articles et ressources de ' + author['name'] + '.'
     head = f'''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -201,9 +226,10 @@ def build():
         schema['hasPart'] = {'@type': 'CollectionPage', 'name': 'Ressources', 'url': resources.RESOURCE_URL}
     content = Template((ROOT / 'templates/index.html').read_text(encoding='utf-8')).substitute(
         latest_date=latest['date'], latest_date_label=date_label(latest['date']),
-        feature=render_feature(latest), cards='\n'.join(map(render_card, visible[1:])),
+        feature=render_feature(latest, bodies[latest['slug']]['minutes']),
+        cards='\n'.join(render_card(e, bodies[e['slug']]['minutes']) for e in visible[1:]),
         all_editions=f'<a class="text-link" href="/articles/">Tous les articles {INTERNAL_ARROW}</a>',
-        resources_feature=render_resources_feature(published))
+        resources_feature=render_resources_feature(usages))
     common = dict(head=head, author=author, newsletter=newsletter, year=site_updated.year)
     guide_common = {**common, 'head': head + f'\n<link rel="stylesheet" href="{asset("/assets/passage/resources-layout.css")}">'}
     catalog_common = {**common, 'head': head + f'\n<link rel="stylesheet" href="{asset("/assets/passage/resources-catalog.css")}">'}
@@ -222,7 +248,6 @@ def build():
         schema=resources.structured_data(published, author), resource_page=True,
         scripts=f'<script src="{asset("/assets/passage/resources-catalog.js")}" defer></script>' if published else '')
     guide_pages = {}
-    usages = resources.ordered_usages(published)
     guide_template = Template((ROOT / 'templates/resource-guide.html').read_text(encoding='utf-8'))
     illustrated = Template((ROOT / 'templates/guide-illustre.html').read_text(encoding='utf-8').rstrip())
     for i, item in enumerate(usages):
@@ -268,7 +293,7 @@ def build():
             {'@type': 'ListItem', 'position': i + 1, 'name': e['title'],
              'url': articles.SITE_URL + articles.path(e)} for i, e in enumerate(editions)]}}
     archive_content = Template((ROOT / 'templates/articles.html').read_text(encoding='utf-8')).substitute(
-        cards='\n'.join(render_card(e, 'h2') for e in editions))
+        cards='\n'.join(render_card(e, bodies[e['slug']]['minutes'], 'h2') for e in editions))
     archive_page = render_page(archive_content, **common, title='Articles | Le Passage IA',
         description=archive_description, canonical=articles.ARCHIVE_URL,
         robots='index, follow, max-image-preview:large', schema=archive_schema, article_section='page')
@@ -278,10 +303,16 @@ def build():
         body = bodies[e['slug']]
         url = articles.SITE_URL + articles.path(e)
         next_edition = editions[(i + 1) % len(editions)]
+        related = guides_by_slug.get(e.get('related_guide'))
+        update_note = ''
+        if e['integrated'] != e['date']:
+            update_note = (f'<span>Mis à jour le <time datetime="{e["integrated"]}">'
+                           f'{date_label(e["integrated"])}</time></span>')
         article_content = article_template.substitute(
             theme=escape(e['theme']), article_title=escape(e['title']), author_name=escape(author['name']),
             date=e['date'], date_label=date_label(e['date']), minutes=body['minutes'],
-            modified=e['integrated'], modified_label=date_label(e['integrated']),
+            update_note=update_note, archive_link='/articles/#edition-' + e['slug'],
+            related_guide='  ' + guide_teaser(related, 'related-guide-title') if related else '',
             summary=escape(e['summary']), image=image_tag(e, True, article=True), body=body['html'],
             references=references[e['slug']]['html'],
             source_link=link(e['url'], 'Publication d’origine sur LinkedIn'),

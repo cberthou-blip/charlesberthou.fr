@@ -40,6 +40,10 @@ Avant publication, contrôler également l’accueil, l’archive, un article, l
 
 ## Modifier un article
 
+La une présente le dernier article et les trois précédents. La rubrique Articles les conserve tous. Les liens « Tous les articles » sous le titre du site et en fin de lecture ramènent à la carte correspondante. Les durées de lecture sont calculées à partir des textes. Une seule date est affichée si le texte a été intégré le jour de sa publication.
+
+Le premier guide du catalogue apparaît sous la une. Pour prolonger une lecture par un guide précis, renseigner son identifiant dans le champ facultatif `related_guide` de l’article. Seuls les guides publiés sont proposés.
+
 1. Modifier le fragment `content/articles/<slug>.html` et ses métadonnées dans `content/editions.json`
 2. Conserver la date de publication d’origine dans `date`
 3. Actualiser `integrated`, la date de dernière modification locale significative, ainsi que `updated` au niveau du fichier
