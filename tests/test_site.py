@@ -154,14 +154,15 @@ class ResourcesTest(unittest.TestCase):
         self.assertTrue(set(doc.references) <= set(doc.ids))
         self.assertTrue(all(href[1:] in doc.ids for href in doc.links if href.startswith('#') and href != '#choisir-usage'))
 
-    def test_astuce_is_visible_and_escaped_without_a_disclosure(self):
+    def test_astuce_is_escaped_and_opens_without_javascript(self):
         item = {'slug': 'conseil', 'published': True, 'kind': 'astuce', 'icon': 'mic',
                 'title': 'Dicter', 'summary': 'Un conseil bref',
                 'try_it': 'Explique <script>ce besoin</script> & précise les contraintes',
                 'links': [{'label': 'Aide <officielle>', 'url': 'https://example.com/?a=1&b=2'}]}
         resources.validate(self.data(item), ROOT)
         html = resources.render_resource(item, lambda path: path)
-        self.assertNotIn('<details', html)
+        self.assertIn('<details>', html)
+        self.assertIn('<summary id="resource-conseil-title">', html)
         self.assertNotIn('<script>', html)
         self.assertIn('&lt;script&gt;ce besoin&lt;/script&gt; &amp;', html)
         self.assertIn('aria-hidden="true"', html)
@@ -200,33 +201,47 @@ class ResourcesTest(unittest.TestCase):
             self.assertIn('<ol class="guide-steps">', guide)
             self.assertNotIn('<details class="resource-details">', guide)
             self.assertLess(guide.index('Pour démarrer'), guide.index('Copier le prompt'))
-            self.assertIn(resources.path(item), doc.links)
+            self.assertEqual(doc.links.count(resources.path(item)), 1)
+            self.assertIn(item['catalog_title'], page)
+            self.assertIn(item['catalog_outcome'], page)
             self.assertIn(resources.public_url(item), outputs['sitemap.xml'])
             self.assertIn(resources.public_url(item), outputs['llms-full.txt'])
         self.assertEqual(len([tag for tag, _ in doc.tags if tag == 'article']), 17)
-        self.assertEqual(page.count('class="resource-card-kicker"'), 10)
+        self.assertEqual(page.count('class="resource-card-link"'), 10)
         self.assertEqual(page.count('class="resource-card-action"'), 10)
-        self.assertIn('Accès direct aux dix guides', page)
-        self.assertIn('Ou explorer par objectif', page)
+        self.assertIn('10 guides', page)
+        self.assertIn('7 astuces', page)
+        self.assertNotIn('resources-index', page)
         self.assertEqual(len([tag for tag, attrs in doc.tags if tag == 'svg' and attrs.get('class') == 'resource-icon']), 17)
         self.assertTrue(all(attrs.get('aria-hidden') == 'true' and attrs.get('focusable') == 'false'
                             for tag, attrs in doc.tags if tag == 'svg'))
         self.assertFalse(any(tag in ('img', 'video', 'audio', 'iframe') for tag, _ in doc.tags))
-        self.assertEqual(len([1 for tag, attrs in doc.tags if tag == 'details' and 'open' in attrs]), 1)
-        self.assertIn('<details class="resources-index" open>', page)
-        self.assertTrue(all('open' not in attrs for tag, attrs in doc.tags
-                            if tag == 'details' and attrs.get('class') == 'resource-topic-disclosure'))
-        for heading in ('Simplifier ses tâches et démarches',
-                        'Créer des contenus et des outils', 'Mieux comprendre et décider',
-                        'Progresser avec l’IA'):
-            self.assertIn(heading, page)
+        self.assertEqual(page.count('<details>'), len(astuces))
+        self.assertEqual(page.count('class="resource-try-copy"'), len(astuces))
+        self.assertLess(page.rindex('class="resource-card-link"'), page.index('<details>'))
+        for topic, _ in resources.USAGE_TOPICS:
+            self.assertIn(topic, doc.ids)
+            self.assertIn(topic + '-title', doc.ids)
         self.assertEqual(len([id for id in doc.ids if id in {'resource-' + item['slug'] for item in published}]), 17)
         self.assertIn('cas-usage', doc.ids)
         self.assertIn('#astuces', doc.links)
-        self.assertIn('tabindex="-1" aria-labelledby="usage-index-title"', page)
+        self.assertIn('#cas-usage', doc.links)
+        self.assertIn('usage-index-title', doc.ids)
         self.assertFalse(any(tag == 'details' and attrs.get('id') == 'choisir-usage' for tag, attrs in doc.tags))
         for internal in ('État interne', 'Résultat final visé', 'Précision interne', 'Mission pour Work'):
             self.assertNotIn(internal, page)
+
+    def test_navigation_only_lists_published_sections_and_cards_escape_text(self):
+        item = {**self.item, 'catalog_title': 'Lire <ici>', 'catalog_outcome': 'A & B'}
+        self.assertEqual(resources.catalog_nav([]), '')
+        nav = resources.catalog_nav([item])
+        self.assertIn('1 guide<', nav)
+        self.assertNotIn('#astuces', nav)
+        page = resources.render_collection([item], lambda path: path)
+        self.assertIn('Lire &lt;ici&gt;', page)
+        self.assertIn('A &amp; B', page)
+        self.assertNotIn('id="astuces"', page)
+        self.assertNotIn('#cas-usage', resources.catalog_nav([{'kind': 'astuce'}]))
 
     def test_old_deep_links_reach_the_exact_guide_content(self):
         outputs = build.build()

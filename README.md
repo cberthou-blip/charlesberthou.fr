@@ -15,9 +15,10 @@ Site éditorial statique de Charles Berthou, publié sur GitHub Pages depuis `ma
 | `scripts/resources.py` | Validation, classement et rendu des ressources |
 | `scripts/resource_icons.py` | Pictogrammes SVG locaux |
 | `assets/passage/site.css` | Styles communs, accueil et articles |
-| `assets/passage/resources-layout.css` | Styles chargés uniquement sur les ressources |
+| `assets/passage/resources-layout.css` | Styles des pages de lecture des guides |
+| `assets/passage/resources-catalog.css` | Grille du catalogue et liste des astuces |
 | `assets/passage/resources.js` | Copie des prompts et navigation vers leurs sections |
-| `assets/passage/resources-catalog.js` | Compatibilité des anciennes ancres du catalogue |
+| `assets/passage/resources-catalog.js` | Anciennes ancres du catalogue, accès direct aux astuces et copie des requêtes |
 | `tests/` | Contrôles éditoriaux, liens, référencement et interactions |
 
 Les pages HTML à la racine, dans `articles/`, `ressources/` et les anciennes rubriques sont générées. Ne pas les modifier directement.
@@ -56,12 +57,12 @@ Chaque entrée de `content/resources.json` possède un `slug` stable, `published
 
 - Un usage contient un `guide`, ses `prompts` complets et ses `tips`
 - Le guide décrit `result`, `preparation`, `tools`, `steps` et `checks`, avec des indications `start` et un éventuel `extension`
-- `short_title` fournit le libellé du sommaire et du guide suivant
+- `short_title` fournit le libellé du guide suivant
 - `meta_description` fournit un résumé propre aux résultats de recherche, sans modifier le contenu visible
 - `topic` classe les usages dans `quotidien`, `creation` ou `decisions`
-- `summary_highlight` désigne une portion exacte, présente une seule fois dans le résumé, à mettre en évidence sur la fiche
+- `summary_highlight` conserve un extrait du résumé pour compatibilité
 - `catalog_summary` conserve un résumé éditorial facultatif sans altérer le guide
-- `catalog_outcome` résume un résultat personnel dans la carte
+- `catalog_title` indique l’action réalisable et `catalog_outcome` résume le résultat en une phrase sur la carte
 - `quick_start` propose un premier essai accessible sans automatisation
 - `case_result` présente un résultat personnel rapporté, distinct d’une preuve indépendante
 - `caution` signale les limites, coûts, autorisations et précautions à vérifier
@@ -69,7 +70,9 @@ Chaque entrée de `content/resources.json` possède un `slug` stable, `published
 
 Actualiser `updated` après une modification significative. `published: false` exclut l’entrée des pages, du sitemap et des exports texte. Le dépôt reste public : aucun brouillon ne doit contenir de donnée privée.
 
-Les dix guides sont autonomes. Le catalogue présente dix accès directs, puis quatre rubriques repliables classées par objectifs. Les cartes montrent les résultats vécus ; chaque guide propose désormais un premier essai simple avant la méthode complète. Les dix guides et les sept astuces restent accessibles et les liens profonds ouvrent leur rubrique lorsque JavaScript est disponible. Chaque guide conserve tous ses préparatifs, étapes, vérifications, conseils et prompts. Le second bouton de copie cible le même texte original. Les requêtes des astuces sont également copiables, sans guillemets typographiques. En cas d’échec, le texte est rendu accessible pour une sélection manuelle.
+Pour une révision du seul catalogue, modifier `catalog_updated` à la racine du fichier. Le sitemap prend en compte cette date pour le catalogue et conserve la date des guides.
+
+Le catalogue affiche une seule carte par guide et une liste d’astuces dépliables. Les raccourcis et les compteurs suivent les éléments publiés. Les anciennes ancres thématiques ciblent la première carte du groupe. Les liens directs vers une astuce l’ouvrent avec JavaScript. Les guides et astuces restent consultables sans script. Les requêtes des astuces sont copiables sans guillemets typographiques. En cas d’échec, le texte reste accessible pour une sélection manuelle.
 
 Les anciennes ancres de catalogue rejoignent les sections correspondantes des guides. Sans JavaScript, elles conduisent à la fiche et à son lien de lecture. Les anciens champs optionnels `experience`, `paragraphs`, `links` et `image` restent compatibles avec le générateur.
 

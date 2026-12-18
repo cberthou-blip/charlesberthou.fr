@@ -14,11 +14,6 @@ USAGE_TOPICS = (
     ('creation', 'Créer des contenus et des outils'),
     ('decisions', 'Mieux comprendre et décider'),
 )
-TOPIC_DESCRIPTIONS = {
-    'quotidien': 'Menus et courses, factures d’énergie, vacances et suivi des mails.',
-    'creation': 'Livre familial, bande dessinée et application personnelle.',
-    'decisions': 'Consultations, finances du foyer et choix importants.',
-}
 EMPTY_STATE = '''<section class="resources-empty" aria-labelledby="resources-empty-title">
    <p class="eyebrow">Prochainement</p>
    <h2 id="resources-empty-title">Les premières ressources<br>sont en préparation.</h2>
@@ -123,7 +118,7 @@ def validate(data, root):
             highlight = text(item['summary_highlight'], 'summary_highlight')
             if item['summary'].count(highlight) != 1:
                 raise ValueError(f'Le passage mis en évidence doit figurer une seule fois dans le résumé : {slug}')
-        for field in ('catalog_outcome', 'quick_start', 'case_result', 'caution'):
+        for field in ('catalog_title', 'catalog_outcome', 'quick_start', 'case_result', 'caution'):
             if field in item:
                 if kind != 'usage':
                     raise ValueError(f'{field} est réservé aux guides')
@@ -216,8 +211,9 @@ def render_resource(item, asset, standalone=False, byline=''):
     summary_anchor = f' id="{prefix}-experience"' if item.get('kind') != 'astuce' and not item.get('experience') else ''
     summary = f'<p class="resource-summary"{summary_anchor}>{escape(item["summary"])}</p>'
     if item.get('kind') == 'astuce':
-        return f'''<article class="resource-entry resource-astuce" id="{prefix}" aria-labelledby="{prefix}-title">
-   {heading}
+        return f'''<article class="resource-astuce" id="{prefix}" aria-labelledby="{prefix}-title">
+   <details>
+    <summary id="{prefix}-title">{render_icon(item.get("icon"))}<span>{escape(item["title"])}</span></summary>
    <div class="resource-copy">{summary}
     <div class="resource-try" data-copy-scope>
      <p class="resource-try-text"><strong>À essayer :</strong> <span id="{prefix}-try-text" tabindex="-1">{escape(item['try_it'])}</span></p>
@@ -225,6 +221,7 @@ def render_resource(item, asset, standalone=False, byline=''):
      <p class="copy-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
     </div>{render_links(item.get('links'))}
    </div>
+   </details>
   </article>'''
     content = ''.join(f'<p>{escape(p)}</p>' for p in item.get('paragraphs', []))
     if standalone and item.get('quick_start'):
@@ -355,23 +352,25 @@ def render_text(item):
     return '\n\n'.join(sections)
 
 
-def render_card(item, asset):
+def render_card(item, asset, topic, first, legacy):
+    # Anciennes ancres conservées aussi sans JavaScript, au niveau de la carte.
     prefix = 'resource-' + item['slug']
-    guide = render_resource(item, asset, standalone=True)
-    ids = re.findall(r'\bid="([^"]+)"', guide)
-    aliases = ''.join(f'<span class="resource-anchor" id="{anchor}" aria-hidden="true"></span>' for anchor in ids
-                      if anchor not in (prefix, prefix + '-title', prefix + '-experience'))
-    display_summary = item.get('catalog_outcome', item.get('catalog_summary', item['summary']))
-    summary = escape(display_summary)
-    if highlight := item.get('summary_highlight'):
-        if highlight in display_summary:
-            before, _, after = display_summary.partition(highlight)
-            summary = escape(before) + '<strong>' + escape(highlight) + '</strong>' + escape(after)
-    return f'''<article class="resource-entry resource-card" id="{prefix}" aria-labelledby="{prefix}-title">
-    {aliases}<a class="resource-card-link" href="{path(item)}" aria-labelledby="{prefix}-read {prefix}-title">
-     <div class="resource-card-heading">{render_icon(item.get('icon'))}<h3 id="{prefix}-title">{escape(item['title'])}</h3></div>
-     <div class="resource-copy"><p class="resource-card-kicker">Dans mon expérience</p><p class="resource-summary" id="{prefix}-experience">{summary}</p></div>
-     <span class="resource-card-action"><span id="{prefix}-read">Voir le pas-à-pas</span><span class="arrow" aria-hidden="true">→</span></span>
+    aliases = [topic, topic + '-title'] if first else []
+    for anchor in re.findall(r'\bid="([^"]+)"', render_resource(item, asset, standalone=True)):
+        if anchor != prefix:
+            legacy[anchor] = path(item) + '#' + anchor
+            if anchor not in (prefix + '-title', prefix + '-experience'):
+                aliases.append(anchor)
+    anchors = ''.join(f'<span class="resource-anchor" id="{key}" aria-hidden="true"></span>' for key in aliases)
+    title = escape(item.get('catalog_title', item['title']))
+    result = escape(item.get('catalog_outcome', item.get('catalog_summary', item['summary'])))
+    action = 'Ouvrir le guide' if item.get('guide') else 'Voir la ressource'
+    return f'''<article class="resource-card" data-topic="{topic}" id="{prefix}" aria-labelledby="{prefix}-title">
+    {anchors}<a class="resource-card-link" href="{path(item)}" aria-labelledby="{prefix}-read {prefix}-title" aria-describedby="{prefix}-experience">
+     <span class="card-mark">{render_icon(item.get('icon'))}</span>
+     <h3 id="{prefix}-title">{title}</h3>
+     <p id="{prefix}-experience">{result}</p>
+     <span class="resource-card-action"><span id="{prefix}-read">{action}</span>{render_icon("arrow-right", "card-arrow")}</span>
     </a>
    </article>'''
 
@@ -391,54 +390,37 @@ def ordered_usages(published):
     return [item for _, _, entries in usage_groups(published) for item in entries]
 
 
+def catalog_nav(published):
+    links = []
+    for kind, anchor, label in [('usage', 'cas-usage', 'guide'), ('astuce', 'astuces', 'astuce')]:
+        count = sum(item.get('kind', 'usage') == kind for item in published)
+        if count:
+            plural = 's' if count > 1 else ''
+            links.append(f'<a href="#{anchor}">{count} {label}{plural}<span aria-hidden="true">↓</span></a>')
+    if not links:
+        return ''
+    return '<nav aria-label="Rubriques des ressources">' + ''.join(links) + '</nav>'
+
+
 def render_collection(published, asset):
     if not published:
         return EMPTY_STATE
-    groups = (
-        ('usage', 'cas-usage', 'Modes d’emploi', ''),
-        ('astuce', 'astuces', 'Progresser avec l’IA', 'Quelques habitudes pour mieux utiliser l’IA. Les fonctions disponibles varient selon le compte et l’appareil.'),
-    )
-    navigation, sections = [], []
-    for kind, anchor, title, intro in groups:
-        entries = ordered_usages(published) if kind == 'usage' else [item for item in published if item.get('kind', 'usage') == kind]
-        if not entries:
-            continue
-        if kind == 'usage':
-            links = ''.join(f'<li><a href="{path(item)}">{escape(item.get("short_title", item["title"]))}</a></li>' for item in entries)
-            tips_link = '<a class="text-link" href="#astuces">Astuces</a>' if any(item.get('kind') == 'astuce' for item in published) else ''
-            navigation.append(f'<div class="resources-catalog-nav" id="choisir-usage" tabindex="-1" aria-labelledby="usage-index-title"><details class="resources-index" open><summary id="usage-index-title">Accès direct aux dix guides</summary><ul>{links}</ul></details>{tips_link}</div>')
-            topics = []
-            for topic, topic_title, topic_entries in usage_groups(published):
-                cards = '\n'.join(render_card(item, asset) for item in topic_entries)
-                descriptor = TOPIC_DESCRIPTIONS.get(topic, 'D’autres expériences concrètes à explorer.')
-                topics.append(f'''<section class="resource-topic" id="{topic}" aria-labelledby="{topic}-title">
-   <details class="resource-topic-disclosure" name="rubriques-ressources">
-    <summary class="resource-topic-summary"><h2 id="{topic}-title"><span class="resource-topic-count">{len(topic_entries)} guides</span><span class="resource-topic-label">{topic_title}</span><span class="resource-topic-description">{descriptor}</span></h2></summary>
-    <div class="resources-grid" data-count="{len(topic_entries)}">{cards}</div>
-   </details>
-  </section>''')
-            sections.append('<p class="resources-explore-label">Ou explorer par objectif</p><div class="resource-group" id="cas-usage">' + '\n'.join(topics) + '</div>')
-            continue
-        elif not any(item.get('kind', 'usage') == 'usage' for item in published):
-            navigation.append(f'<a class="text-link" href="#{anchor}">{title}</a>')
-        body = '\n'.join(render_card(item, asset) if kind == 'usage' else render_resource(item, asset) for item in entries)
-        descriptor = 'Mémoire, documents, dictée et requêtes prêtes à copier.'
-        sections.append(f'''<section class="resource-group resources-tips-group" id="{anchor}" aria-labelledby="{anchor}-title">
-   <details class="resource-topic-disclosure" name="rubriques-ressources">
-    <summary class="resource-topic-summary"><h2 id="{anchor}-title"><span class="resource-topic-count">{len(entries)} astuces</span><span class="resource-topic-label">{title}</span><span class="resource-topic-description">{descriptor}</span></h2></summary>
-    <div class="resources-grid">{body}</div>
-   </details>
-  </section>''')
     legacy = {}
-    for item in published:
-        if item.get('kind', 'usage') != 'usage':
-            continue
-        prefix = 'resource-' + item['slug']
-        for anchor in re.findall(r'\bid="([^"]+)"', render_resource(item, asset, standalone=True)):
-            if anchor != prefix:
-                legacy[anchor] = path(item) + '#' + anchor
+    sections = []
+    cards = [render_card(item, asset, topic, i == 0, legacy)
+             for topic, _, group in usage_groups(published) for i, item in enumerate(group)]
+    if cards:
+        sections.append('''<section id="cas-usage" aria-labelledby="usage-index-title">
+   <h2 class="visually-hidden" id="usage-index-title">Guides</h2>
+   <div class="resources-grid">''' + '\n'.join(cards) + '</div>\n  </section>')
+    tips = [render_resource(item, asset) for item in published if item.get('kind') == 'astuce']
+    if tips:
+        sections.append('''<section id="astuces" aria-labelledby="astuces-title">
+   <div class="tips-heading"><h2 id="astuces-title">Astuces</h2>
+    <a href="#choisir-usage">Haut de page <span aria-hidden="true">↑</span></a></div>
+   <div class="tips-list">''' + '\n'.join(tips) + '</div>\n  </section>')
     mapping = json.dumps(legacy, ensure_ascii=False).replace('<', '\\u003c')
-    return '<nav class="resources-nav" aria-label="Rubriques des ressources">' + ''.join(navigation) + '</nav>\n' + '\n'.join(sections) + f'\n<script type="application/json" id="resource-guide-links">{mapping}</script>'
+    return '\n'.join(sections) + f'\n<script type="application/json" id="resource-guide-links">{mapping}</script>'
 
 
 def structured_data(published, author):

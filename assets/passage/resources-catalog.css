@@ -1,0 +1,114 @@
+/* Répertoire des guides. Les pages de lecture ont leur propre feuille de style. */
+.resources-catalog { padding-bottom: 3rem; overflow-wrap: anywhere; }
+.resources-heading, .tips-heading {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: .25rem 1rem;
+}
+.resources-heading { padding-block: clamp(1.25rem, 2.4vw, 2rem) 1.5rem; }
+.resources-heading h1 {
+  font-size: clamp(2.75rem, 5vw, 4.25rem); letter-spacing: -.04em; line-height: 1.05;
+}
+.resources-heading h1 span { color: var(--gold); }
+.resources-heading nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.resources-heading a, .tips-heading a {
+  display: inline-flex; gap: .625rem; min-height: 44px; align-items: center;
+  font-size: .9375rem; font-weight: 500;
+}
+.resources-heading a span, .tips-heading a span { color: var(--gold-text); font-size: 1.2rem; }
+.resources-heading a:hover, .tips-heading a:hover {
+  text-decoration: underline; text-underline-offset: .3em; color: var(--gold-text);
+}
+.resources-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+.resource-card {
+  position: relative; display: flex; min-width: 0;
+  --mark: #dce8df; --tone: #22564b;
+}
+.resource-card[data-topic="creation"] { --mark: #f3e4c9; --tone: #85571d; }
+.resource-card[data-topic="decisions"] { --mark: #dee6ed; --tone: #315370; }
+.resource-anchor { position: absolute; top: 0; width: 0; height: 0; }
+.resource-card-link {
+  display: flex; flex-direction: column; width: 100%; padding: clamp(1rem, 1.45vw, 1.25rem);
+  border: 1px solid #dcd9ce; border-radius: .625rem; background: #fffcf5;
+  transition: background .18s, border-color .18s, box-shadow .18s;
+}
+.card-mark {
+  display: grid; place-items: center; width: 3rem; height: 3.125rem;
+  background: var(--mark); color: var(--tone); border-radius: 2rem 2rem .2rem .2rem;
+}
+.card-mark .resource-icon { width: 1.625rem; height: 1.625rem; }
+.resource-card h3 {
+  margin-block: 1rem .5rem; font: 600 clamp(1.125rem, 1.5vw, 1.3125rem)/1.2 var(--sans);
+  letter-spacing: -.025em; text-wrap: balance;
+}
+.resource-card p { color: var(--muted); font-size: .9375rem; line-height: 1.45; margin-bottom: 1.125rem; }
+.resource-card-action {
+  display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+  margin-top: auto; font-size: .875rem; line-height: 1.45; font-weight: 600; color: var(--tone);
+}
+.card-arrow { width: 1.25rem; height: 1.25rem; flex-shrink: 0; transition: transform .18s; }
+.resource-card:target .resource-card-link, .resource-card-link:focus-visible,
+.resource-card-link:hover {
+  border-color: var(--tone); background: #fffefa; box-shadow: 0 4px 14px #102f380a;
+}
+.resource-card-link:is(:hover, :focus-visible) .card-arrow { transform: translateX(3px); }
+
+/* Une astuce à ouvrir directement depuis son titre, même sans script. */
+#astuces { margin-top: 2.25rem; }
+.tips-heading { margin-bottom: .625rem; }
+.tips-heading h2 { font: 600 1.5rem/1.25 var(--sans); letter-spacing: -.03em; }
+.tips-heading a { color: var(--muted); font-size: .875rem; }
+.tips-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+.resource-astuce { border-top: 1px solid var(--rule); }
+.resource-astuce summary {
+  display: flex; gap: .875rem; align-items: center; min-height: 3.75rem;
+  padding: .875rem .25rem; font-weight: 500; line-height: 1.4; list-style: none; cursor: pointer;
+}
+.resource-astuce summary::-webkit-details-marker { display: none; }
+.resource-astuce summary::after { margin-left: auto; content: '+'; font-size: 1.25rem; font-weight: 400; }
+.resource-astuce details[open] summary::after { content: '−'; }
+.resource-astuce summary:hover, .resource-astuce details[open] summary { color: var(--gold-text); }
+.resource-astuce .resource-icon { color: var(--gold-text); flex-shrink: 0; }
+.resource-copy { padding: .25rem .25rem 1.5rem; font-size: .9375rem; line-height: 1.65; }
+.resource-summary { color: var(--muted); }
+.resource-try { border-left: 2px solid var(--gold); padding-left: 1rem; margin-top: 1rem; }
+.resource-try-copy {
+  margin-top: .75rem; min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--ink);
+  color: var(--ink); background: transparent; font-size: .875rem; font-weight: 500; border-radius: .25rem;
+}
+.resource-try-copy:hover { background: var(--ink); color: var(--paper); }
+.resource-try-text span:focus { outline: 2px solid var(--gold); outline-offset: 3px; }
+.copy-feedback:not(:empty) { margin-top: .625rem; font-size: .875rem; }
+.resources-note { max-width: 56rem; margin-top: 2rem; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+.resources-empty { display: grid; justify-items: start; gap: 1rem; }
+.resources-empty h2 { font-size: 2rem; }
+
+@media (max-width: 68rem) {
+  .resources-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .resource-card-link {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .375rem 1rem; align-content: center;
+  }
+  .card-mark { grid-row: 1 / 3; align-self: start; }
+  .resource-card h3 { margin: 0; text-wrap: pretty; }
+  .resource-card p { grid-column: 2; margin: 0; }
+  .resource-card-action { grid-column: 3; grid-row: 1 / 3; margin: 0; }
+  .resource-card-action > span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+}
+@media (max-width: 46rem) {
+  .resources-grid, .tips-list { grid-template-columns: minmax(0, 1fr); }
+  .resources-grid { gap: .625rem; }
+  .resource-card-link { padding: .9375rem .875rem; gap: .3rem .75rem; }
+  .card-mark { width: 2.5rem; height: 2.625rem; }
+  .card-mark .resource-icon { width: 1.375rem; height: 1.375rem; }
+  .resource-card h3 { font-size: 1.0625rem; line-height: 1.3; }
+  .resource-card p { font-size: .875rem; }
+  .resources-heading { padding-bottom: .875rem; }
+  .resources-heading nav { gap: .25rem 1.25rem; }
+  #astuces { margin-top: 1.5rem; }
+}
+@media (max-width: 22rem) {
+  .resource-card-link { padding: .75rem; gap: .25rem .625rem; }
+  .card-mark { width: 2.125rem; height: 2.25rem; }
+  .card-arrow { width: 1rem; }
+}

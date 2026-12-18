@@ -59,20 +59,20 @@ test('la copie d’une astuce conserve la requête sans les guillemets', async (
   assert.equal(button.disabled, false);
 });
 
-test('une ancre vers une rubrique repliée ouvre le thème ciblé', () => {
+test('une ancre sur le texte d’une astuce ouvre seulement sa fiche', () => {
   let scrolled = false;
   const pane = { open: false };
   const section = {
-    closest: () => null,
-    querySelector: selector => selector === '.resource-topic-disclosure' ? pane : null,
+    querySelector: selector => selector === 'details' ? pane : null,
     scrollIntoView: () => { scrolled = true; }
   };
   const document = {
-    getElementById: id => id === 'resource-guide-links' ? { textContent: '{}' } : id === 'astuces' ? section : null,
+    getElementById: id => id === 'resource-guide-links' ? { textContent: '{}' }
+      : id === 'resource-exemple-try-text' ? { closest: s => s === '.resource-astuce' ? section : null } : null,
     querySelectorAll: () => []
   };
   const window = {
-    location: { hash: '#astuces', replace() {} },
+    location: { hash: '#resource-exemple-try-text', replace() {} },
     addEventListener() {},
     navigator: {}
   };

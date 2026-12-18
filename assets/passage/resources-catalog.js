@@ -45,22 +45,19 @@
   });
 })();
 
-/* Les liens directs ouvrent la rubrique repliée correspondante. */
+/* Une URL partagée peut viser l’astuce, son titre ou sa requête. */
 (() => {
   'use strict';
-  if (typeof document.querySelectorAll !== 'function') return;
-  function openTargetSection() {
-    let hash;
-    try { hash = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
-    if (!hash) return;
-    const target = document.getElementById(hash);
-    if (!target) return;
-    const disclosure = target.closest?.('.resource-topic-disclosure')
-      || target.querySelector?.('.resource-topic-disclosure');
-    if (!disclosure) return;
-    disclosure.open = true;
-    if (typeof target.scrollIntoView === 'function') target.scrollIntoView({ block: 'start' });
+  function openTip() {
+    let id;
+    try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+    if (!id) return;
+    const target = document.getElementById(id);
+    const tip = target?.closest?.('.resource-astuce');
+    if (!tip) return;
+    tip.querySelector('details').open = true;
+    tip.scrollIntoView({ block: 'start' });
   }
-  openTargetSection();
-  window.addEventListener('hashchange', openTargetSection);
+  openTip();
+  window.addEventListener('hashchange', openTip);
 })();

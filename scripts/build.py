@@ -202,14 +202,16 @@ def build():
         all_editions=f'<a class="text-link" href="/articles/">Tous les articles {INTERNAL_ARROW}</a>',
         resources_feature=render_resources_feature(published))
     common = dict(head=head, author=author, newsletter=newsletter, year=site_updated.year)
-    resource_common = {**common, 'head': head + f'\n<link rel="stylesheet" href="{asset("/assets/passage/resources-layout.css")}">'}
+    guide_common = {**common, 'head': head + f'\n<link rel="stylesheet" href="{asset("/assets/passage/resources-layout.css")}">'}
+    catalog_common = {**common, 'head': head + f'\n<link rel="stylesheet" href="{asset("/assets/passage/resources-catalog.css")}">'}
     page = render_page(content, **common,
         title='Le Passage IA | ' + author['name'],
         description=site_description,
         canonical='https://charlesberthou.fr/', robots='index, follow, max-image-preview:large', schema=schema)
     resource_content = Template((ROOT / 'templates/resources.html').read_text(encoding='utf-8')).substitute(
+        resources_nav=resources.catalog_nav(published),
         resources_content=resources.render_collection(published, asset))
-    resource_page = render_page(resource_content, **resource_common,
+    resource_page = render_page(resource_content, **catalog_common,
         title='Ressources IA : modes d’emploi et prompts | Le Passage IA',
         description=resources.RESOURCE_DESCRIPTION if published else 'Les ressources du Passage IA sont en préparation : usages personnels de l’IA, prompts et conseils de Charles Berthou.',
         canonical=resources.RESOURCE_URL,
@@ -238,7 +240,7 @@ def build():
                 {'@type': 'ListItem', 'position': 2, 'name': 'Ressources', 'item': resources.RESOURCE_URL},
                 {'@type': 'ListItem', 'position': 3, 'name': item['title'], 'item': url}]}]}
         guide_pages[resources.path(item).lstrip('/') + 'index.html'] = render_page(
-            guide_content, **resource_common, title=item['title'] + ' | Le Passage IA',
+            guide_content, **guide_common, title=item['title'] + ' | Le Passage IA',
             description=item.get('meta_description', item['summary']), canonical=url,
             robots='index, follow, max-image-preview:large', schema=guide_schema, resource_page=True,
             scripts=f'<script src="{asset("/assets/passage/resources.js")}" defer></script>')
@@ -288,7 +290,8 @@ def build():
     sitemap_entries = [('https://charlesberthou.fr/', site_updated), (articles.ARCHIVE_URL, updated)]
     sitemap_entries += [(articles.SITE_URL + articles.path(e), date.fromisoformat(e['integrated'])) for e in editions]
     if published:
-        sitemap_entries.append((resources.RESOURCE_URL, resources_updated))
+        catalog_updated = date.fromisoformat(resource_data.get('catalog_updated', resource_data['updated']))
+        sitemap_entries.append((resources.RESOURCE_URL, max(catalog_updated, resources_updated)))
         sitemap_entries += [(resources.public_url(item), resources_updated) for item in usages]
     llms = f'''# Le Passage IA
 

@@ -2,6 +2,7 @@
 from html import escape
 
 ICONS = {
+    'arrow-right': '<path d="M3 12h17m-7-7 7 7-7 7"/>',
     'shopping-basket': '<path d="m8 3-4 6m12-6 4 6M3 9h18l-2 11H5L3 9Z"/><path d="M9 12v5m6-5v5"/>',
     'book-open': '<path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v15"/>',
     'messages-square': '<path d="M14 13H7l-4 3V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1Z"/><path d="M8 17h9l4 3V8h-3"/>',
