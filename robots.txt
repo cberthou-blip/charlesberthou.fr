@@ -5,4 +5,4 @@ Disallow: /templates/
 Disallow: /scripts/
 Disallow: /tests/
 Disallow: /README.md
-Sitemap: https://charlesberthou.fr/sitemap.xml
+Sitemap: https://lepassageia.fr/sitemap.xml

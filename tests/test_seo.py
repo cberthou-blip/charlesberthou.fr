@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import build
 import resources
 from test_site import Document
+from site_config import DOMAIN, SITE_URL
 
 
 class SEOTests(unittest.TestCase):
@@ -21,6 +22,17 @@ class SEOTests(unittest.TestCase):
     def setUpClass(cls):
         cls.outputs = build.build()
         cls.documents = {path: Document(html) for path, html in cls.outputs.items() if path.endswith('.html')}
+
+    def test_domain_matches_pages_sitemap_and_share_links(self):
+        self.assertEqual(DOMAIN, 'lepassageia.fr')
+        self.assertIn('Sitemap: ' + SITE_URL + '/sitemap.xml',
+                      (ROOT / 'robots.txt').read_text(encoding='utf-8').splitlines())
+        for path, output in self.outputs.items():
+            self.assertNotIn('charlesberthou.fr', output, path)
+        for path, doc in self.documents.items():
+            for tag, attrs in doc.tags:
+                if tag == 'meta' and attrs.get('property') in ('og:url', 'og:image'):
+                    self.assertEqual(urlsplit(attrs['content']).hostname, DOMAIN, path)
 
     def test_sitemap_exactly_matches_unique_indexable_canonicals(self):
         indexable, titles, descriptions = set(), [], []
@@ -30,7 +42,7 @@ class SEOTests(unittest.TestCase):
             self.assertEqual(len(canonical), 1, path)
             if 'noindex' in metadata['robots']:
                 continue
-            url = 'https://charlesberthou.fr/' + path.removesuffix('index.html')
+            url = SITE_URL + '/' + path.removesuffix('index.html')
             self.assertEqual(canonical, [url])
             indexable.add(url)
             titles.append(re.search(r'<title>(.*?)</title>', self.outputs[path]).group(1))
@@ -46,13 +58,13 @@ class SEOTests(unittest.TestCase):
 
     def test_local_links_assets_and_fragments_resolve(self):
         for path, doc in self.documents.items():
-            origin = 'https://charlesberthou.fr/' + path
+            origin = SITE_URL + '/' + path
             for tag, attrs in doc.tags:
                 value = attrs.get('href') if tag in ('a','link') else attrs.get('src') if tag in ('img','script') else None
                 if not value:
                     continue
                 url = urlsplit(urljoin(origin, value))
-                if url.hostname != 'charlesberthou.fr':
+                if url.hostname != DOMAIN:
                     continue
                 target = unquote(url.path).lstrip('/')
                 if not target or target.endswith('/'):
@@ -104,7 +116,7 @@ class SEOTests(unittest.TestCase):
         for path, target in build.REDIRECTS.items():
             page = self.outputs[path + '/index.html']
             self.assertIn('content="0; url=' + target + '"', page)
-            self.assertIn('rel="canonical" href="https://charlesberthou.fr' + target + '"', page)
+            self.assertIn('rel="canonical" href="' + SITE_URL + target + '"', page)
 
     def test_resource_styles_are_not_loaded_on_editorial_pages(self):
         for path, page in self.outputs.items():

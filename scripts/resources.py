@@ -6,8 +6,9 @@ import json
 import re
 from urllib.parse import unquote, urlsplit
 from resource_icons import ICONS, render_icon
+from site_config import SITE_URL
 
-RESOURCE_URL = 'https://charlesberthou.fr/ressources/'
+RESOURCE_URL = SITE_URL + '/ressources/'
 RESOURCE_DESCRIPTION = 'Des usages réels de l’IA, du projet au résultat : courses, livre, énergie, mails et applications. Modes d’emploi et prompts de Charles Berthou.'
 USAGE_TOPICS = (
     ('quotidien', 'Simplifier ses tâches et démarches'),
@@ -483,8 +484,8 @@ def structured_data(published, author):
         'name': 'Ressources | Le Passage IA',
         'description': RESOURCE_DESCRIPTION if published else 'Les ressources du Passage IA sont en préparation.',
         'inLanguage': 'fr-FR', 'author': {'@type': 'Person', **author},
-        'isPartOf': {'@type': 'WebSite', '@id': 'https://charlesberthou.fr/#website',
-                     'name': 'Le Passage IA', 'url': 'https://charlesberthou.fr/'},
+        'isPartOf': {'@type': 'WebSite', '@id': SITE_URL + '/#website',
+                     'name': 'Le Passage IA', 'url': SITE_URL + '/'},
         'breadcrumb': {'@id': RESOURCE_URL + '#breadcrumb'},
     }
     if published:
@@ -497,5 +498,5 @@ def structured_data(published, author):
             for i, item in enumerate(published)]}
     return {'@context': 'https://schema.org', '@graph': [page, {
         '@type': 'BreadcrumbList', '@id': RESOURCE_URL + '#breadcrumb', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': 'Le Passage IA', 'item': 'https://charlesberthou.fr/'},
+            {'@type': 'ListItem', 'position': 1, 'name': 'Le Passage IA', 'item': SITE_URL + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': 'Ressources', 'item': RESOURCE_URL}]}]}

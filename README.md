@@ -1,4 +1,4 @@
-# Le Passage IA · charlesberthou.fr
+# Le Passage IA · lepassageia.fr
 
 Site éditorial statique de Charles Berthou, publié sur GitHub Pages depuis `main`. Il réunit huit articles complets, dix guides d’usage de l’IA et sept astuces. La newsletter reste disponible sur LinkedIn.
 
@@ -6,6 +6,7 @@ Site éditorial statique de Charles Berthou, publié sur GitHub Pages depuis `ma
 
 | Emplacement | Rôle |
 | --- | --- |
+| `CNAME` et `scripts/site_config.py` | Domaine de publication et origine des liens absolus |
 | `content/editions.json` | Métadonnées, images, dates et références des articles |
 | `content/articles/` | Textes complets des articles |
 | `content/resources.json` | Guides, prompts intégraux et astuces |
@@ -104,4 +105,4 @@ Les migrations explicites sont définies dans `REDIRECTS` : `/blog/` rejoint `/a
 
 Une adresse inconnue conserve une vraie réponse HTTP 404. Aucun script ne renvoie arbitrairement les anciens chemins d’articles vers l’accueil. Les pages retirées sans équivalent ne doivent pas être déclarées « corrigées » dans Search Console uniquement pour effacer un signalement.
 
-Après une publication importante, vérifier le sitemap dans la propriété Search Console `sc-domain:charlesberthou.fr`, puis inspecter les nouvelles pages prioritaires. Les rapports et l’indexation se mettent à jour avec un délai propre à Google.
+Après une publication importante, vérifier le sitemap dans la propriété Search Console `sc-domain:lepassageia.fr`, puis inspecter les nouvelles pages prioritaires. Les rapports et l’indexation se mettent à jour avec un délai propre à Google.

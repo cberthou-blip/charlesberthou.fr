@@ -4,7 +4,8 @@ from html.parser import HTMLParser
 from math import ceil
 from urllib.parse import urlsplit
 
-SITE_URL = 'https://charlesberthou.fr'
+from site_config import SITE_URL
+
 ARCHIVE_URL = SITE_URL + '/articles/'
 
 

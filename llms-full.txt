@@ -4,28 +4,28 @@
 
 Les articles complets du Passage IA sont lisibles sur ce site. Ils sont également publiés sur LinkedIn, où l’abonnement à la newsletter est proposé.
 
-- [Tous les articles](https://charlesberthou.fr/articles/)
+- [Tous les articles](https://lepassageia.fr/articles/)
 - [Newsletter Le Passage IA](https://www.linkedin.com/newsletters/le-passage-ia-7476925573986988032)
 - [Charles Berthou](https://fr.linkedin.com/in/charlesberthou)
 
 ## Ressources
 
-Des modes d’emploi, outils, étapes et prompts issus de mes usages personnels de l’IA : [Ressources](https://charlesberthou.fr/ressources/)
+Des modes d’emploi, outils, étapes et prompts issus de mes usages personnels de l’IA : [Ressources](https://lepassageia.fr/ressources/)
 
-- [Automatiser les menus et la commande des courses](https://charlesberthou.fr/ressources/organiser-repas-courses/)
-- [Réduire ses dépenses d’énergie](https://charlesberthou.fr/ressources/reduire-depenses-energetiques/)
-- [Organiser un séjour en famille](https://charlesberthou.fr/ressources/experiences-familiales-sur-mesure/)
-- [Déléguer le suivi de ses mails](https://charlesberthou.fr/ressources/intermediaire-ia-pour-mes-mails/)
-- [Écrire une mémoire familiale](https://charlesberthou.fr/ressources/transmettre-memoire-familiale/)
-- [Créer une bande dessinée](https://charlesberthou.fr/ressources/creer-bande-dessinee-ia/)
-- [Créer son application](https://charlesberthou.fr/ressources/creer-application-personnelle/)
-- [Créer son assistant santé](https://charlesberthou.fr/ressources/assistant-personnel-sante/)
-- [Piloter le budget et le patrimoine du foyer](https://charlesberthou.fr/ressources/comprendre-finances-foyer/)
-- [Mettre ses décisions à l’épreuve](https://charlesberthou.fr/ressources/mettre-decisions-epreuve/)
+- [Automatiser les menus et la commande des courses](https://lepassageia.fr/ressources/organiser-repas-courses/)
+- [Réduire ses dépenses d’énergie](https://lepassageia.fr/ressources/reduire-depenses-energetiques/)
+- [Organiser un séjour en famille](https://lepassageia.fr/ressources/experiences-familiales-sur-mesure/)
+- [Déléguer le suivi de ses mails](https://lepassageia.fr/ressources/intermediaire-ia-pour-mes-mails/)
+- [Écrire une mémoire familiale](https://lepassageia.fr/ressources/transmettre-memoire-familiale/)
+- [Créer une bande dessinée](https://lepassageia.fr/ressources/creer-bande-dessinee-ia/)
+- [Créer son application](https://lepassageia.fr/ressources/creer-application-personnelle/)
+- [Créer son assistant santé](https://lepassageia.fr/ressources/assistant-personnel-sante/)
+- [Piloter le budget et le patrimoine du foyer](https://lepassageia.fr/ressources/comprendre-finances-foyer/)
+- [Mettre ses décisions à l’épreuve](https://lepassageia.fr/ressources/mettre-decisions-epreuve/)
 
 ## Texte intégral
 
-- [Articles, guides et prompts](https://charlesberthou.fr/llms-full.txt)
+- [Articles, guides et prompts](https://lepassageia.fr/llms-full.txt)
 
 ## Articles
 
@@ -34,7 +34,7 @@ Des modes d’emploi, outils, étapes et prompts issus de mes usages personnels 
 Auteur : Charles Berthou
 Date de publication : 2026-11-08
 Mise à jour : 2026-11-08
-Article : https://charlesberthou.fr/articles/fumer-en-attendant-que-lia-guerisse-le-cancer/
+Article : https://lepassageia.fr/articles/fumer-en-attendant-que-lia-guerisse-le-cancer/
 Publication LinkedIn : https://fr.linkedin.com/pulse/fumer-en-attendant-que-lia-gu%C3%A9risse-le-cancer-charles-berthou-zv3je
 
 Cancer, Alzheimer, parole retrouvée, médicaments inventés par ordinateur… L’IA accélère la recherche médicale. Dans la Silicon Valley, certains parient même sur une vie de 120 ans, voire davantage.
@@ -72,7 +72,7 @@ Recherche et rédaction assistées par GPT-6 Astra
 Auteur : Charles Berthou
 Date de publication : 2026-10-25
 Mise à jour : 2026-10-25
-Article : https://charlesberthou.fr/articles/le-confort-davoir-raison/
+Article : https://lepassageia.fr/articles/le-confort-davoir-raison/
 Publication LinkedIn : https://www.linkedin.com/pulse/le-confort-davoir-raison-charles-berthou-tphge/
 
 En 1666, dans Le Misanthrope, Molière raconte une scène assez familière. Oronte vient présenter à Alceste un sonnet dont il est particulièrement fier. Philinte, qui assiste à l’échange, trouve les vers admirables. Alceste est beaucoup moins convaincu et préférerait garder son avis pour lui. Mais Oronte insiste, réclame une opinion sincère et finit par se fâcher lorsqu’il l’obtient.
@@ -136,7 +136,7 @@ Recherche et rédaction assistées par GPT-6 Astra
 Auteur : Charles Berthou
 Date de publication : 2026-10-04
 Mise à jour : 2026-10-22
-Article : https://charlesberthou.fr/articles/travail/
+Article : https://lepassageia.fr/articles/travail/
 Publication LinkedIn : https://fr.linkedin.com/pulse/le-travail-vaut-il-encore-la-peine-charles-berthou-m9mye
 
 Le 25 septembre, l’Académie Goncourt retirait de sa première sélection C’était ça ou mourir, de Thélyson Orélien, après des accusations de plagiat et plusieurs analyses estimant que le roman avait très largement recours à l’intelligence artificielle. Le livre, lui, n’avait pas changé : les mots étaient les mêmes et l’histoire aussi. Seule avait changé l’idée que nous nous faisions de la manière dont ils avaient été écrits. Et avec elle, notre jugement.
@@ -196,7 +196,7 @@ Sources et repères
 Auteur : Charles Berthou
 Date de publication : 2026-09-18
 Mise à jour : 2026-10-22
-Article : https://charlesberthou.fr/articles/progres/
+Article : https://lepassageia.fr/articles/progres/
 Publication LinkedIn : https://fr.linkedin.com/pulse/narr%C3%AAte-pas-le-progr%C3%A8s-nest-ce-charles-berthou-cudje
 
 Jusqu’où faut-il avoir peur du progrès pour vouloir le ralentir ?
@@ -249,7 +249,7 @@ Sources et repères
 Auteur : Charles Berthou
 Date de publication : 2026-08-20
 Mise à jour : 2026-10-22
-Article : https://charlesberthou.fr/articles/compteur/
+Article : https://lepassageia.fr/articles/compteur/
 Publication LinkedIn : https://fr.linkedin.com/pulse/qui-regarde-encore-le-compteur-charles-berthou-cmrte
 
 Il suffit désormais de quelques mots pour demander à une intelligence artificielle d’analyser un dossier, de confronter plusieurs documents, d’explorer un marché ou de préparer une recommandation. L’expérience est devenue si fluide que ce qui se déroule entre la demande et la réponse tend presque naturellement à disparaître derrière l’interface.
@@ -350,7 +350,7 @@ Sources et repères
 Auteur : Charles Berthou
 Date de publication : 2026-07-28
 Mise à jour : 2026-10-22
-Article : https://charlesberthou.fr/articles/eau/
+Article : https://lepassageia.fr/articles/eau/
 Publication LinkedIn : https://fr.linkedin.com/pulse/lintelligence-soif-ce-que-lia-vaut-en-eau-charles-berthou-18mke
 
 De 5 gouttes à 45 millilitres, personne ne s’accorde sur ce que boit une requête. De toute manière, le vrai débat est ailleurs.
@@ -434,7 +434,7 @@ Sources et repères
 Auteur : Charles Berthou
 Date de publication : 2026-07-21
 Mise à jour : 2026-10-22
-Article : https://charlesberthou.fr/articles/humanite/
+Article : https://lepassageia.fr/articles/humanite/
 Publication LinkedIn : https://www.linkedin.com/pulse/lhumanit%C3%A9-toujours-trembl%C3%A9-devant-sa-propre-lumi%C3%A8re-charles-berthou-uukje
 
 Dans Matrix, Morpheus tend à Néo deux pilules : la bleue pour demeurer dans l'illusion confortable, la rouge pour voir le monde tel qu'il est réellement. Cette scène est universelle, elle parle de la condition humaine devant l'irruption d'une réalité qu'on ne peut plus ignorer.
@@ -525,7 +525,7 @@ Sources et repères
 Auteur : Charles Berthou
 Date de publication : 2026-07-08
 Mise à jour : 2026-10-22
-Article : https://charlesberthou.fr/articles/entreprise/
+Article : https://lepassageia.fr/articles/entreprise/
 Publication LinkedIn : https://fr.linkedin.com/pulse/ia-en-entreprise-h%C3%A2tez-vous-lentement-charles-berthou-qnine
 
 Entre l'enthousiasme des promesses et l'exigence du réel : ma lecture à l'issue des rencontres au West Data Festival et de l'actualité.
@@ -575,7 +575,7 @@ Mise à jour : 2026-11-11
 
 ### Automatiser les menus et la commande des courses
 
-Source : https://charlesberthou.fr/ressources/organiser-repas-courses/
+Source : https://lepassageia.fr/ressources/organiser-repas-courses/
 
 À partir des tickets de courses et des goûts du foyer, l’IA a préparé les menus, calculé les achats et rempli le panier sur le site du drive. Il me restait à vérifier la commande et à payer. Les retours servent ensuite à préparer la semaine suivante.
 
@@ -657,7 +657,7 @@ Commencez par une semaine complète. Les corrections apportées à ce premier cy
 
 ### Écrire une mémoire familiale
 
-Source : https://charlesberthou.fr/ressources/transmettre-memoire-familiale/
+Source : https://lepassageia.fr/ressources/transmettre-memoire-familiale/
 
 Pour créer un livre de mémoire familiale, l’IA a exploité les archives fournies, contacté une cinquantaine de personnes et d’organisations et organisé la collecte de témoignages. Ce travail a abouti à un livre illustré de 88 pages, préparé pour l’impression, avec ses sources conservées.
 
@@ -737,7 +737,7 @@ Gardez les témoignages dans leur forme d’origine. Une hésitation, une expres
 
 ### Créer une bande dessinée
 
-Source : https://charlesberthou.fr/ressources/creer-bande-dessinee-ia/
+Source : https://lepassageia.fr/ressources/creer-bande-dessinee-ia/
 
 J’ai réalisé des bandes dessinées complètes avec l’IA, du scénario au PDF. L’un des albums compte dix planches, avec des personnages récurrents et un lettrage séparé. Les fichiers de composition permettent de corriger une scène ou un dialogue après la première version.
 
@@ -810,7 +810,7 @@ Validez une première planche jusqu’au lettrage avant de produire les suivante
 
 ### Réduire ses dépenses d’énergie
 
-Source : https://charlesberthou.fr/ressources/reduire-depenses-energetiques/
+Source : https://lepassageia.fr/ressources/reduire-depenses-energetiques/
 
 L’IA a analysé mes factures et mes usages, comparé les offres sur ma consommation réelle et accompagné les démarches jusqu’au changement de fournisseur. L’étude a aussi porté sur la puissance souscrite et les options tarifaires. Les économies estimées restent à mesurer sur les factures suivantes.
 
@@ -890,7 +890,7 @@ Comparez toujours le coût annuel complet. Une mensualité plus faible peut simp
 
 ### Organiser un séjour en famille
 
-Source : https://charlesberthou.fr/ressources/experiences-familiales-sur-mesure/
+Source : https://lepassageia.fr/ressources/experiences-familiales-sur-mesure/
 
 L’IA m’a accompagné pendant tout un séjour familial : découverte de sorties, parcours adaptés aux enfants d’âges différents et ajustements quotidiens. Les envies de chacun, les trajets, la météo et la fatigue ont fait évoluer le programme au fil des journées.
 
@@ -962,7 +962,7 @@ Après chaque journée, indiquez simplement ce qui a plu et ce qui a pesé. Ces 
 
 ### Créer son assistant santé
 
-Source : https://charlesberthou.fr/ressources/assistant-personnel-sante/
+Source : https://lepassageia.fr/ressources/assistant-personnel-sante/
 
 J’ai rapproché bilans sanguins, symptômes et données de santé et d’activité pour préparer les consultations. L’IA a aussi aidé à explorer les publications et essais cliniques, rechercher un professionnel et préparer un contact avec une synthèse précise. Les décisions médicales restent prises avec les soignants.
 
@@ -1046,7 +1046,7 @@ Gardez la synthèse courte et joignez les pièces de référence. Le médecin do
 
 ### Piloter le budget et le patrimoine du foyer
 
-Source : https://charlesberthou.fr/ressources/comprendre-finances-foyer/
+Source : https://lepassageia.fr/ressources/comprendre-finances-foyer/
 
 L’IA m’a aidé à relier budget, patrimoine et projets de vie, puis à comparer plusieurs trajectoires. Les travaux ont porté sur la fiscalité, la recherche de biens locatifs et leur rentabilité, ainsi que sur le coût d’un véhicule et le moment de sa revente.
 
@@ -1126,7 +1126,7 @@ Demandez quelle hypothèse change le plus la conclusion. C’est souvent cette d
 
 ### Créer son application
 
-Source : https://charlesberthou.fr/ressources/creer-application-personnelle/
+Source : https://lepassageia.fr/ressources/creer-application-personnelle/
 
 J’ai créé avec l’IA une application pour mes collections de films, séries et bandes dessinées, avec mes critères de classement et de suivi. Elle a été compilée à distance et installée sur mon iPhone, sans Mac. Le code et les données restent conservés.
 
@@ -1206,7 +1206,7 @@ Faites essayer très tôt les trois actions essentielles avec quelques élément
 
 ### Mettre ses décisions à l’épreuve
 
-Source : https://charlesberthou.fr/ressources/mettre-decisions-epreuve/
+Source : https://lepassageia.fr/ressources/mettre-decisions-epreuve/
 
 J’ai créé un Conseil à cinq rôles pour confronter les arguments avant une décision. Le protocole produit des avis distincts, examine leurs désaccords et aboutit à un arbitrage avec une première action. Dans cette version, un même modèle tient les cinq perspectives.
 
@@ -1287,7 +1287,7 @@ Demandez quel fait ferait changer la conclusion, puis vérifiez-le. La qualité 
 
 ### Déléguer le suivi de ses mails
 
-Source : https://charlesberthou.fr/ressources/intermediaire-ia-pour-mes-mails/
+Source : https://lepassageia.fr/ressources/intermediaire-ia-pour-mes-mails/
 
 À réception d’un devis d’assurance, mon assistant a comparé les garanties avec mes contrats existants et anticipé la réponse à préparer. Le dossier conserve les pièces et les échanges, pour poursuivre les démarches sans reconstruire le contexte à chaque nouveau mail.
 
@@ -1362,7 +1362,7 @@ Conservez une fiche de dossier avec les critères, les documents et les décisio
 
 ### Conserver le contexte utile
 
-Source : https://charlesberthou.fr/ressources/#resource-activer-memoire-ia
+Source : https://lepassageia.fr/ressources/#resource-activer-memoire-ia
 
 Gardez les préférences durables dans la mémoire, si elle est disponible, et les documents dans un projet. Vérifiez ce qui est retenu.
 
@@ -1371,7 +1371,7 @@ Gardez les préférences durables dans la mémoire, si elle est disponible, et l
 
 ### Relier les documents et les outils
 
-Source : https://charlesberthou.fr/ressources/#resource-connecter-outils-quotidiens
+Source : https://lepassageia.fr/ressources/#resource-connecter-outils-quotidiens
 
 Une connexion évite de joindre les mêmes documents à chaque échange. Dans Work, ouvrez Personnaliser > Plugins pour connecter le service ; sans connexion, joignez un export.
 
@@ -1380,7 +1380,7 @@ Une connexion évite de joindre les mêmes documents à chaque échange. Dans Wo
 
 ### Faire agir l’IA dans Chrome
 
-Source : https://charlesberthou.fr/ressources/#resource-agir-dans-chrome
+Source : https://lepassageia.fr/ressources/#resource-agir-dans-chrome
 
 L’extension officielle permet d’agir dans les pages web sur ordinateur. Une fois installée, ouvrez le site dans le même profil Chrome et sélectionnez @Chrome dans Work ou Codex, si disponible.
 
@@ -1389,7 +1389,7 @@ L’extension officielle permet d’agir dans les pages web sur ordinateur. Une 
 
 ### Adapter le niveau de réflexion
 
-Source : https://charlesberthou.fr/ressources/#resource-choisir-niveau-reflexion
+Source : https://lepassageia.fr/ressources/#resource-choisir-niveau-reflexion
 
 Pour un arbitrage complexe, augmentez le niveau de réflexion si ce réglage est disponible. Vérifiez ensuite les faits décisifs.
 
@@ -1398,7 +1398,7 @@ Pour un arbitrage complexe, augmentez le niveau de réflexion si ce réglage est
 
 ### Donner le contexte à l’oral
 
-Source : https://charlesberthou.fr/ressources/#resource-dicter-contexte
+Source : https://lepassageia.fr/ressources/#resource-dicter-contexte
 
 La dictée permet de décrire une situation avec ses nuances. Relisez les noms, dates et montants avant de lancer le travail.
 
@@ -1407,7 +1407,7 @@ La dictée permet de décrire une situation avec ses nuances. Relisez les noms, 
 
 ### Mettre la réponse à l’épreuve
 
-Source : https://charlesberthou.fr/ressources/#resource-challenger-reponses
+Source : https://lepassageia.fr/ressources/#resource-challenger-reponses
 
 Demandez une critique des hypothèses et des options retenues. Pour trancher un point décisif, exigez une source, un calcul ou un essai.
 
@@ -1416,7 +1416,7 @@ Demandez une critique des hypothèses et des options retenues. Pour trancher un 
 
 ### Préparer les tâches récurrentes
 
-Source : https://charlesberthou.fr/ressources/#resource-rendre-ia-proactive
+Source : https://lepassageia.fr/ressources/#resource-rendre-ia-proactive
 
 Après un essai réussi, planifiez la préparation à l’horaire utile. Vérifiez l’enregistrement et la première exécution ; fichiers et outils doivent rester accessibles, ainsi que l’ordinateur si la tâche l’utilise.
 

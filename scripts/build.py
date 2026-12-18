@@ -214,7 +214,7 @@ def build():
 <link rel="stylesheet" href="{asset('/assets/passage/site.css')}">'''
     schema = {
         '@context': 'https://schema.org', '@type': 'CollectionPage',
-        'name': 'Le Passage IA | ' + author['name'], 'url': 'https://charlesberthou.fr/',
+        'name': 'Le Passage IA | ' + author['name'], 'url': articles.SITE_URL + '/',
         'description': site_description,
         'inLanguage': 'fr-FR', 'author': {'@type': 'Person', **author},
         'mainEntity': {'@type': 'ItemList', 'itemListElement': [
@@ -236,7 +236,7 @@ def build():
     page = render_page(content, **common,
         title='Le Passage IA | ' + author['name'],
         description=site_description,
-        canonical='https://charlesberthou.fr/', robots='index, follow, max-image-preview:large', schema=schema)
+        canonical=articles.SITE_URL + '/', robots='index, follow, max-image-preview:large', schema=schema)
     resource_content = Template((ROOT / 'templates/resources.html').read_text(encoding='utf-8')).substitute(
         resources_nav=resources.catalog_nav(published),
         resources_content=resources.render_collection(published, asset))
@@ -332,7 +332,7 @@ def build():
             title=e['title'] + ' | Le Passage IA', description=e['summary'], canonical=url,
             robots='index, follow, max-image-preview:large', schema=article_schema,
             article_section='location', edition=e)
-    sitemap_entries = [('https://charlesberthou.fr/', site_updated), (articles.ARCHIVE_URL, updated)]
+    sitemap_entries = [(articles.SITE_URL + '/', site_updated), (articles.ARCHIVE_URL, updated)]
     sitemap_entries += [(articles.SITE_URL + articles.path(e), date.fromisoformat(e['integrated'])) for e in editions]
     if published:
         catalog_updated = date.fromisoformat(resource_data.get('catalog_updated', resource_data['updated']))
@@ -369,7 +369,7 @@ Les articles complets du Passage IA sont lisibles sur ce site. Ils sont égaleme
         'sitemap.xml': '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'  <url><loc>{url}</loc><lastmod>{modified.isoformat()}</lastmod></url>' for url, modified in sitemap_entries) + '\n</urlset>\n',
         '404.html': render_page('<main id="contenu" class="return-page shell" tabindex="-1"><p class="eyebrow">Le Passage IA · 404</p><h1>Le chemin a changé.</h1><p>Cette page n’est plus disponible. Retrouvez les articles et les ressources du Passage IA.</p><a class="button" href="/">Revenir à l’accueil <span aria-hidden="true">→</span></a></main>', **common,
             title='Page introuvable | Le Passage IA', description='Retrouvez les articles et les ressources du Passage IA.',
-            canonical='https://charlesberthou.fr/404.html', robots='noindex, follow'),
+            canonical=articles.SITE_URL + '/404.html', robots='noindex, follow'),
     }
     for path, target in REDIRECTS.items():
         label = 'Retrouver les ressources' if target == '/ressources/' else 'Retrouver les articles' if target == '/articles/' else 'Revenir à l’accueil'
