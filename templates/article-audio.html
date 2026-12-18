@@ -1,0 +1,28 @@
+  <section class="listen" data-peaks="$peaks" aria-label="Écouter l’article">
+   <audio id="audio" preload="$preload" controls src="$src" aria-label="$title"><a href="$src" download>Télécharger le MP3</a></audio>
+   <div class="deck" hidden>
+     <button id="toggle" type="button" aria-label="Écouter l’article">
+       <span class="disc">
+        <svg class="play" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.9a1.24 1.24 0 0 1 1.88-1.07l12 7.07a1.26 1.26 0 0 1 0 2.2l-12 7.07A1.24 1.24 0 0 1 7 19.1z"/></svg>
+        <svg class="pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg>
+       </span>
+       <span class="copy"><span id="action">Écouter l’article</span><span id="stamp">$stamp</span></span>
+     </button>
+     <div class="seek">
+       <svg id="wave" width="100%" height="38" aria-hidden="true" preserveAspectRatio="none">
+         <defs><clipPath id="audio-progress"><rect id="amount" width="0%" height="38"/></clipPath></defs>
+         <path id="sound" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+         <path id="played" fill="none" stroke="var(--gold-text)" stroke-linecap="round" stroke-width="2.4" clip-path="url(#audio-progress)"/>
+       </svg>
+       <span id="cursor" hidden></span>
+       <input id="position" type="range" min="0" max="$duration" step="0.01" value="0" aria-label="Position dans l’article">
+     </div>
+     <label class="speed"><span id="speedTitle" aria-hidden="true">1×</span>
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3.3 6 4.7 4.5L12.7 6"/></svg>
+        <select id="rate" aria-label="Vitesse de lecture">
+         <option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="1.75">1,75×</option><option value="2">2×</option>
+        </select>
+     </label>
+   </div>
+   <div class="fault" role="status" hidden>Lecture indisponible. <a href="$src" download>Télécharger le MP3</a></div>
+  </section>

@@ -56,6 +56,14 @@ Les fragments admettent `p`, `h2`, `h3`, `blockquote`, `ul`, `ol`, `li`, `strong
 
 Les textes proviennent des publications publiques de Charles sur LinkedIn, intégrées en octobre et novembre 2026. Les sources et repères ajoutés le 22 octobre précisent leur contexte. Les métadonnées conservent le lien vers la publication d’origine. La durée de lecture est indicative, à raison de 220 mots par minute.
 
+### Ajouter une version audio
+
+Placer le MP3 final dans `assets/passage/audio/<slug>.mp3`. Le nom reprend exactement l’identifiant de l’article. Le générateur insère le lecteur entre le chapô et l’image uniquement pour cet article. La lecture démarre à la demande. Les commandes natives restent disponibles sans JavaScript.
+
+Pour afficher la forme d’onde et la durée sans précharger le MP3, exécuter `python3 scripts/waveform.py assets/passage/audio/<slug>.mp3` avec FFmpeg installé. Conserver le fichier JSON produit à côté du MP3 et le recalculer si le son change. En son absence, le lecteur présente une barre de progression simple.
+
+Régénérer le site et lancer les contrôles ci-dessus. Publier la piste avec l’article, en tenant compte des conditions de diffusion de la voix utilisée. Les fichiers du dépôt public sont accessibles dès leur envoi.
+
 ## Modifier une ressource
 
 Chaque entrée de `content/resources.json` possède un `slug` stable, `published`, `kind` (`usage` ou `astuce`), `title`, `summary` et un pictogramme local `icon`.

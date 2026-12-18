@@ -47,6 +47,37 @@ def date_label(value):
     return f'{d.day} {MONTHS[d.month - 1]} {d.year}'
 
 
+def article_audio(edition):
+    """Un MP3 portant le nom de l'article active le lecteur sur cette seule page."""
+    slug = edition['slug']
+    if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug):
+        raise ValueError('Identifiant audio invalide')
+    url = f'/assets/passage/audio/{slug}.mp3'
+    path = ROOT / url.lstrip('/')
+    if not path.exists():
+        return ''
+    if not path.is_file() or path.is_symlink() or path.stat().st_size == 0:
+        raise ValueError('Fichier audio invalide : ' + slug)
+    src = asset(url)
+    waveform = path.with_suffix('.json')
+    duration, peaks = 0, []
+    if waveform.is_file():
+        info = json.loads(waveform.read_text(encoding='utf-8'))
+        if not isinstance(info, dict) or info.get('version') != src.split('?v=')[1]:
+            raise ValueError('Empreinte audio à actualiser : ' + slug)
+        duration, peaks = info.get('duration'), info.get('peaks')
+        if (type(duration) not in (int, float) or not 0 < duration < 86400
+                or not isinstance(peaks, list) or not 1 <= len(peaks) <= 2000
+                or any(type(n) is not int or not 0 <= n <= 100 for n in peaks)):
+            raise ValueError('Forme d’onde invalide : ' + slug)
+    minutes, seconds = divmod(round(duration), 60)
+    template = Template((ROOT / 'templates/article-audio.html').read_text(encoding='utf-8'))
+    return '\n' + template.substitute(
+        title=escape(edition['title']), src=escape(src), duration=duration,
+        stamp=f'{minutes} min {seconds} s' if duration else '',
+        peaks=','.join(map(str, peaks)), preload='none' if duration else 'metadata').rstrip()
+
+
 def image_tag(edition, featured=False, article=False):
     image = edition['image']
     for key in ('width', 'height'):
@@ -308,7 +339,16 @@ def build():
         if e['integrated'] != e['date']:
             update_note = (f'<span>Mis à jour le <time datetime="{e["integrated"]}">'
                            f'{date_label(e["integrated"])}</time></span>')
+        player = article_audio(e)
+        article_common = common
+        if player:
+            article_common = {
+                **common,
+                'head': head + f'\n<link rel="stylesheet" href="{asset("/assets/passage/article-audio.css")}">',
+                'scripts': f'<script src="{asset("/assets/passage/article-audio.js")}" defer></script>',
+            }
         article_content = article_template.substitute(
+            audio_player=player,
             theme=escape(e['theme']), article_title=escape(e['title']), author_name=escape(author['name']),
             date=e['date'], date_label=date_label(e['date']), minutes=body['minutes'],
             update_note=update_note, archive_link='/articles/#edition-' + e['slug'],
@@ -328,7 +368,7 @@ def build():
                 {'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': articles.SITE_URL + '/'},
                 {'@type': 'ListItem', 'position': 2, 'name': 'Articles', 'item': articles.ARCHIVE_URL},
                 {'@type': 'ListItem', 'position': 3, 'name': e['title'], 'item': url}]}]}
-        article_pages[articles.path(e).lstrip('/') + 'index.html'] = render_page(article_content, **common,
+        article_pages[articles.path(e).lstrip('/') + 'index.html'] = render_page(article_content, **article_common,
             title=e['title'] + ' | Le Passage IA', description=e['summary'], canonical=url,
             robots='index, follow, max-image-preview:large', schema=article_schema,
             article_section='location', edition=e)
