@@ -101,9 +101,9 @@ em { font-weight: 400; }
 .read-link > .arrow { flex-shrink: 0; font-size: 1.125rem; }
 .read-time { color: var(--muted); font-weight: 400; white-space: nowrap; }
 .articles-page { padding-bottom: clamp(3rem, 6vw, 5rem); }
-.articles-heading { padding-block: clamp(1.25rem, 3vw, 2.25rem) 2.5rem; }
-.articles-heading h1 { font-size: clamp(2.75rem, 1.5rem + 6vw, 6rem); line-height: 1.08; letter-spacing: -.04em; }
-.articles-heading h1 > span { color: var(--gold); }
+.listing-heading { padding-block: clamp(1.25rem, 3vw, 2.25rem) 2.5rem; }
+.listing-heading h1 { font-size: clamp(2.75rem, 1.5rem + 6vw, 6rem); line-height: 1.08; letter-spacing: -.04em; }
+.listing-heading h1 > span { color: var(--gold); }
 .articles-heading p { max-width: 42rem; margin-top: .75rem; font-size: 1.125rem; line-height: 1.75; color: var(--muted); }
 .article-page { max-width: 44rem; padding-bottom: clamp(3rem, 6vw, 5rem); overflow-wrap: anywhere; }
 .article-back { margin-block: .75rem 1.75rem; gap: .75rem; }
@@ -206,7 +206,7 @@ em { font-weight: 400; }
 @media (max-width: 640px) {
   .edition-grid, .articles-page .edition-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .edition :is(h2, h3) { font-size: 2.125rem; }
-  .articles-heading { padding-block: 1.625rem; }
+  .listing-heading { padding-block: 1.625rem; }
   .articles-page .edition-grid { gap: 0; }
   .articles-page .edition { padding-block: 1.5rem; border-top: 1px solid var(--rule); }
   .articles-page .edition:target { outline: none; background: var(--paper-deep); box-shadow: 0 0 0 .625rem var(--paper-deep); border-color: transparent; }
@@ -230,6 +230,11 @@ em { font-weight: 400; }
   .feature-copy > p:not(.eyebrow) { margin: .7rem 0 .65rem; }
   .guide-teaser h2, .article-after .guide-teaser h2 { font-size: 1.625rem; gap: .4rem; }
   .guide-teaser p { font-size: .9375rem; line-height: 1.5; }
+}
+@media (max-width: 22rem) {
+  .editorial-header .author-brand { gap: .375rem; }
+  .editorial-header .journal-name { font-size: 1.35rem; }
+  .editorial-header .primary-nav { font-size: .8125rem; column-gap: .6875rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -449,7 +449,7 @@ def catalog_nav(published):
         count = sum(item.get('kind', 'usage') == kind for item in published)
         if count:
             plural = 's' if count > 1 else ''
-            links.append(f'<a href="#{anchor}">{count} {label}{plural}<span aria-hidden="true">↓</span></a>')
+            links.append(f'<a class="text-link" href="#{anchor}">{count} {label}{plural}<span class="arrow" aria-hidden="true">↓</span></a>')
     if not links:
         return ''
     return '<nav aria-label="Rubriques des ressources">' + ''.join(links) + '</nav>'
@@ -470,7 +470,7 @@ def render_collection(published, asset):
     if tips:
         sections.append('''<section id="astuces" aria-labelledby="astuces-title">
    <div class="tips-heading"><h2 id="astuces-title">Astuces</h2>
-    <a href="#choisir-usage">Haut de page <span aria-hidden="true">↑</span></a></div>
+    <a class="text-link" href="#choisir-usage">Haut de page <span class="arrow" aria-hidden="true">↑</span></a></div>
    <div class="tips-list">''' + '\n'.join(tips) + '</div>\n  </section>')
     mapping = json.dumps(legacy, ensure_ascii=False).replace('<', '\\u003c')
     return '\n'.join(sections) + f'\n<script type="application/json" id="resource-guide-links">{mapping}</script>'

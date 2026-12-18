@@ -339,6 +339,24 @@ class ResourcesTest(unittest.TestCase):
                 self.assertEqual(len(doc.ids), len(set(doc.ids)))
                 self.assertTrue(set(doc.references) <= set(doc.ids))
 
+    def test_journal_header_and_section_titles_stay_aligned(self):
+        outputs = build.build()
+        reference = outputs['articles/index.html'].split('<header ', 1)[1].split('</header>', 1)[0]
+        self.assertIn('editorial-header', reference)
+        self.assertIn('class="journal-name"', reference)
+        for path in ('index.html', 'articles/index.html', 'ressources/index.html'):
+            with self.subTest(page=path):
+                header = outputs[path].split('<header ', 1)[1].split('</header>', 1)[0]
+                self.assertEqual(header.replace(' aria-current="page"', ''),
+                                 reference.replace(' aria-current="page"', ''))
+                active = [attrs['href'] for tag, attrs in Document(outputs[path]).tags
+                          if tag == 'a' and attrs.get('aria-current') == 'page']
+                if path == 'index.html':
+                    self.assertEqual(active, [])
+                else:
+                    self.assertEqual(set(active), {'/' + path.removesuffix('index.html')})
+                    self.assertIn('class="listing-heading ', outputs[path])
+
     def test_navigation_and_accessibility_references(self):
         outputs = build.build()
         documents = {path: Document(html) for path, html in outputs.items()

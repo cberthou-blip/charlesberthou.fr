@@ -146,10 +146,10 @@ def render_page(content, *, head, title, description, canonical, robots,
     structured = '' if schema is None else '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
     articles_current = ' aria-current="' + article_section + '"' if article_section else ''
     resources_current = ' aria-current="page"' if resource_page else ''
-    editorial = article_section or canonical == articles.SITE_URL + '/'
-    brand = ('<span class="journal-name">Le Passage <em>IA.</em></span>' if article_section
+    editorial = not guide_back
+    brand = ('<span class="journal-name">Le Passage <em>IA.</em></span>' if editorial
              else f'<span>{escape(author["name"])}</span>')
-    brand_label = 'Le Passage IA, accueil' if article_section else escape(author['name']) + ', accueil du Passage IA'
+    brand_label = 'Le Passage IA, accueil' if editorial else escape(author['name']) + ', accueil du Passage IA'
     primary_links = guide_back or (f'<a href="/articles/"{articles_current}>Articles</a>\n'
                                   f'  <a href="/ressources/"{resources_current}>Ressources</a>')
     return Template((ROOT / 'templates/page.html').read_text(encoding='utf-8')).substitute(
