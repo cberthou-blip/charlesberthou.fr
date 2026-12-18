@@ -1,5 +1,6 @@
 """Contrôles de publication et d’intégrité. python3 -m unittest discover -s tests"""
 import copy
+from html import escape
 from html.parser import HTMLParser
 import json
 import re
@@ -174,7 +175,7 @@ class ResourcesTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 resources.validate(self.data(invalid), ROOT)
 
-    def test_editorial_release_is_complete_and_text_only(self):
+    def test_editorial_release_and_text_only_catalog(self):
         data = json.loads((ROOT / 'content/resources.json').read_text())
         _, published = resources.validate(data, ROOT)
         usages = [item for item in published if item['kind'] == 'usage']
@@ -193,14 +194,27 @@ class ResourcesTest(unittest.TestCase):
             guide_doc = Document(guide)
             self.assertIn('Commencer simplement', guide)
             self.assertIn('id="resource-' + item['slug'] + '-first-step"', guide)
-            if item.get('case_result'):
-                self.assertIn('Dans mon expérience :', guide)
-            if item.get('caution'):
-                self.assertIn('À savoir :', guide)
+            if item.get('cover'):
+                self.assertLess(guide.index('Copier le prompt'), guide.index('Pour démarrer'))
+                self.assertIn('Découvrir la méthode', guide)
+                self.assertIn(item['cover']['closing'], guide)
+                self.assertIn(item['guide']['start']['access'], guide)
+                self.assertIn(item['cover']['src'], guide)
+                self.assertIn(item['cover']['small'], guide)
+                self.assertEqual(guide.count('data-copy="resource-' + item['slug'] + '-prompt-1-text"'), 2)
+                for step in item['guide']['steps']:
+                    self.assertIn(escape(step['title']), guide)
+                    self.assertIn(escape(step['text']), guide)
+            else:
+                self.assertLess(guide.index('Pour démarrer'), guide.index('Copier le prompt'))
+                self.assertNotIn('guide-illustre.css', guide)
+                if item.get('case_result'):
+                    self.assertIn('Dans mon expérience :', guide)
+                if item.get('caution'):
+                    self.assertIn('À savoir :', guide)
             self.assertEqual(guide_doc.prompts, [prompt['text'] for prompt in item['prompts']])
             self.assertIn('<ol class="guide-steps">', guide)
             self.assertNotIn('<details class="resource-details">', guide)
-            self.assertLess(guide.index('Pour démarrer'), guide.index('Copier le prompt'))
             self.assertEqual(doc.links.count(resources.path(item)), 1)
             self.assertIn(item['catalog_title'], page)
             self.assertIn(item['catalog_outcome'], page)

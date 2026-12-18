@@ -1,0 +1,67 @@
+<article class="resource-entry guide-document" id="$prefix" aria-labelledby="$prefix-title">
+  <header class="guide-hero">
+   <div class="guide-heading">
+    <p class="eyebrow">Guide $number / $total</p>
+    <h1 id="$prefix-title">$title<span aria-hidden="true">.</span></h1>
+   </div>
+   <img class="guide-art" src="$image" srcset="$small 720w, $image 1391w" sizes="(max-width: 760px) min(90vw, 410px), min(55vw, 768px)" alt="$alt" width="1391" height="1131" fetchpriority="high">
+   <div class="guide-intro" id="$prefix-experience">
+    <p>$intro</p>
+    <p><strong>$closing</strong></p>
+   </div>
+   <div class="hero-actions" data-copy-scope>
+    <a class="button" href="#$prefix-steps">Découvrir la méthode $arrow</a>
+    <button class="copy-link" type="button" data-copy="$prefix-prompt-1-text" aria-describedby="$prefix-prompt-1-title" hidden>$copy Copier le prompt</button>
+    <a class="read-link" href="#$prefix-prompt-1">Lire le prompt</a>
+    <p class="copy-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+   </div>
+  </header>
+  <div class="guide-method" id="$prefix-steps" tabindex="-1">
+   <section class="guide-setup" aria-labelledby="$prefix-start">
+    <p class="eyebrow">La méthode</p>
+    <h2 id="$prefix-start">Pour démarrer</h2>
+    <p id="$prefix-access">$access</p>
+    <details>
+     <summary>Ce qu’il faut préparer</summary>
+     <p>$where</p>
+     <ul id="$prefix-prepare">$preparation</ul>
+    </details>
+    <details id="$prefix-tools">
+     <summary>Les outils et leurs accès</summary>
+     <dl>$tools</dl>
+    </details>
+    <details id="$prefix-first-step">
+     <summary>Commencer simplement</summary>
+     <p>$quick_start</p>
+    </details>
+   </section>
+   <section class="method-steps" aria-label="Les étapes">
+    <ol class="guide-steps">$steps</ol>
+   </section>
+  </div>
+  <section class="resource-prompt" id="$prefix-prompt-1" aria-labelledby="$prefix-try-title" data-copy-scope>
+   <div class="prompt-heading">
+    <h2 id="$prefix-try-title">À vous d’essayer</h2>
+    <p>Collez le prompt dans votre assistant IA et répondez à ses questions.</p>
+   </div>
+   <h3 class="visually-hidden" id="$prefix-prompt-1-title">$prompt_title</h3>
+   <button class="button" type="button" data-copy="$prefix-prompt-1-text" aria-describedby="$prefix-prompt-1-title" hidden>$copy Copier le prompt</button>
+   <p class="copy-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+   <details class="prompt-disclosure">
+    <summary><span class="when-closed">Lire le prompt</span><span class="when-open">Masquer le prompt</span></summary>
+    <pre id="$prefix-prompt-1-text" tabindex="0" aria-labelledby="$prefix-prompt-1-title">$prompt</pre>
+   </details>
+  </section>
+  <div class="guide-notes">
+   <details id="$prefix-checks">
+    <summary>Avant de valider la commande</summary>
+    <ul>$checks</ul>
+   </details>
+   <details id="$prefix-extension">
+    <summary>$extension_title</summary>
+    <p>$extension</p>
+    <p>$tip</p>
+   </details>
+  </div>
+  $byline
+ </article>

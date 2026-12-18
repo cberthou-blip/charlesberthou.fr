@@ -112,7 +112,7 @@ def render_resources_feature(published):
 
 def render_page(content, *, head, title, description, canonical, robots,
                 author, newsletter, year, schema=None, scripts='', resource_page=False,
-                article_section=None, edition=None):
+                article_section=None, edition=None, guide_back=''):
     if schema is not None:
         graph = schema.get('@graph', [{key: value for key, value in schema.items() if key != '@context'}])
         for node in graph:
@@ -126,12 +126,15 @@ def render_page(content, *, head, title, description, canonical, robots,
         ]
         schema = {'@context': 'https://schema.org', '@graph': graph}
     structured = '' if schema is None else '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
+    articles_current = ' aria-current="' + article_section + '"' if article_section else ''
+    resources_current = ' aria-current="page"' if resource_page else ''
+    primary_links = guide_back or (f'<a href="/articles/"{articles_current}>Articles</a>\n'
+                                  f'  <a href="/ressources/"{resources_current}>Ressources</a>')
     return Template((ROOT / 'templates/page.html').read_text(encoding='utf-8')).substitute(
         head=head, title=escape(title), description=escape(description),
         canonical=escape(canonical), robots=robots, structured_data=structured,
         scripts=scripts, content=content, author_name=escape(author['name']), year=year,
-        resources_current=' aria-current="page"' if resource_page else '',
-        articles_current=' aria-current="' + article_section + '"' if article_section else '',
+        resources_current=resources_current, articles_current=articles_current, primary_links=primary_links,
         og_type='article' if edition else 'website',
         share_image=escape(articles.SITE_URL + (edition['image']['src'] if edition else '/assets/passage/partage.jpg')),
         share_image_alt=escape(edition['alt'] if edition else 'Un passage entre l’histoire du travail et le monde numérique'),
@@ -221,26 +224,37 @@ def build():
     guide_pages = {}
     usages = resources.ordered_usages(published)
     guide_template = Template((ROOT / 'templates/resource-guide.html').read_text(encoding='utf-8'))
+    illustrated = Template((ROOT / 'templates/guide-illustre.html').read_text(encoding='utf-8').rstrip())
     for i, item in enumerate(usages):
         following = usages[(i + 1) % len(usages)]
         url = resources.public_url(item)
+        modified = item.get('updated', resources_updated.isoformat())
+        byline = (f'<p class="article-byline"><span>{escape(author["name"])}</span>'
+                  f'<span>Mis à jour le <time datetime="{modified}">{date_label(modified)}</time></span></p>')
+        back_link = (f'<a class="text-link article-back" href="/ressources/#resource-{item["slug"]}">'
+                     '<span aria-hidden="true">←</span> Toutes les ressources</a>')
+        if item.get('cover'):
+            body = resources.render_illustrated(item, asset, illustrated, byline, i + 1, len(usages))
+            layout = {**common, 'head': head + f'\n<link rel="stylesheet" href="{asset("/assets/passage/guide-illustre.css")}">',
+                      'guide_back': back_link}
+        else:
+            body = back_link + '\n ' + resources.render_resource(item, asset, standalone=True, byline=byline)
+            layout = guide_common
         guide_content = guide_template.substitute(
-            slug=item['slug'], guide_content=resources.render_resource(
-                item, asset, standalone=True,
-                byline=f'<p class="article-byline"><span>{escape(author["name"])}</span><span>Mis à jour le <time datetime="{resources_updated.isoformat()}">{date_label(resources_updated.isoformat())}</time></span></p>'),
+            slug=item['slug'], guide_content=body,
             next_url=resources.path(following), next_title=escape(following.get('short_title', following['title'])))
         guide_schema = {'@context': 'https://schema.org', '@graph': [
             {'@type': 'CreativeWork', '@id': url + '#guide', 'url': url,
              'name': item['title'], 'description': item['summary'],
              'inLanguage': 'fr-FR', 'author': {'@type': 'Person', **author},
-             'dateModified': resources_updated.isoformat(), 'mainEntityOfPage': url,
+             'dateModified': modified, 'mainEntityOfPage': url,
              'isPartOf': {'@type': 'CollectionPage', 'url': resources.RESOURCE_URL, 'name': 'Ressources'}},
             {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': articles.SITE_URL + '/'},
                 {'@type': 'ListItem', 'position': 2, 'name': 'Ressources', 'item': resources.RESOURCE_URL},
                 {'@type': 'ListItem', 'position': 3, 'name': item['title'], 'item': url}]}]}
         guide_pages[resources.path(item).lstrip('/') + 'index.html'] = render_page(
-            guide_content, **guide_common, title=item['title'] + ' | Le Passage IA',
+            guide_content, **layout, title=(item['catalog_title'] if item.get('cover') else item['title']) + ' | Le Passage IA',
             description=item.get('meta_description', item['summary']), canonical=url,
             robots='index, follow, max-image-preview:large', schema=guide_schema, resource_page=True,
             scripts=f'<script src="{asset("/assets/passage/resources.js")}" defer></script>')
@@ -292,7 +306,8 @@ def build():
     if published:
         catalog_updated = date.fromisoformat(resource_data.get('catalog_updated', resource_data['updated']))
         sitemap_entries.append((resources.RESOURCE_URL, max(catalog_updated, resources_updated)))
-        sitemap_entries += [(resources.public_url(item), resources_updated) for item in usages]
+        sitemap_entries += [(resources.public_url(item), date.fromisoformat(item['updated']) if 'updated' in item else resources_updated)
+                            for item in usages]
     llms = f'''# Le Passage IA
 
 > Les articles et les usages de l’IA de {author['name']}, sur le travail, les organisations, la société et le quotidien.

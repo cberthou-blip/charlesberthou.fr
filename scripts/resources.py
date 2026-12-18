@@ -154,6 +154,21 @@ def validate(data, root):
             resource_url(doc.get('url'), root)
         if not any(item.get(field) for field in ('paragraphs', 'prompts', 'tips', 'links', 'try_it')):
             raise ValueError(f'Une ressource publiée doit avoir du contenu : {slug}')
+        if 'updated' in item:
+            date.fromisoformat(text(item['updated'], 'updated'))
+        if 'cover' in item:
+            cover = item['cover']
+            if (not isinstance(cover, dict) or not item.get('guide') or not item.get('catalog_title')
+                    or len(item.get('prompts', [])) != 1 or not item['guide'].get('start')
+                    or not item.get('quick_start') or not item['guide'].get('extension')
+                    or len(item.get('tips', [])) != 1):
+                raise ValueError(f'Guide illustré incomplet : {slug}')
+            for field in ('intro', 'closing', 'alt'):
+                text(cover.get(field), 'cover.' + field)
+            for field in ('src', 'small'):
+                src = resource_url(cover.get(field), root)
+                if not src.startswith('/assets/resources/'):
+                    raise ValueError(f'Image de couverture locale attendue : {slug}')
         if image := item.get('image'):
             if not isinstance(image, dict):
                 raise ValueError('L’illustration doit être un objet')
@@ -168,6 +183,16 @@ def validate(data, root):
     return updated, published
 
 
+def render_tools(guide):
+    tools = ''
+    for tool in guide['tools']:
+        name = escape(tool['name'])
+        if 'url' in tool:
+            name = f'<a href="{escape(tool["url"])}">{name}</a>'
+        tools += f'<div><dt>{name}</dt><dd>{escape(tool["role"])}</dd></div>'
+    return tools
+
+
 def render_start(guide, prefix, standalone=False):
     setup = guide.get('start')
     where = f'<p>{escape(setup["where"])}</p>' if setup else ''
@@ -175,12 +200,7 @@ def render_start(guide, prefix, standalone=False):
     preparation = ''.join(f'<li>{escape(value)}</li>' for value in guide['preparation'])
     start = f'''<section class="guide-start" aria-labelledby="{prefix}-start"><h4 id="{prefix}-start">Pour démarrer</h4>
      {where}<ul id="{prefix}-prepare">{preparation}</ul></section>'''
-    tools = ''
-    for tool in guide['tools']:
-        name = escape(tool['name'])
-        if 'url' in tool:
-            name = f'<a href="{escape(tool["url"])}">{name}</a>'
-        tools += f'<div><dt>{name}</dt><dd>{escape(tool["role"])}</dd></div>'
+    tools = render_tools(guide)
     if standalone:
         return f'''<section class="guide-preparation" aria-labelledby="{prefix}-start">
      <h4 id="{prefix}-start">Pour démarrer</h4>
@@ -202,6 +222,30 @@ def render_links(links):
     return '<ul class="resource-links" aria-label="Documents et liens utiles">' + ''.join(
         f'<li><a class="text-link" href="{escape(doc["url"])}">{escape(doc["label"])} <span aria-hidden="true">→</span></a></li>'
         for doc in links) + '</ul>'
+
+
+def render_illustrated(item, asset, template, byline, number, total):
+    """Le texte, les étapes et la copie utilisent la même source que le guide classique."""
+    guide, cover, prompt = item['guide'], item['cover'], item['prompts'][0]
+
+    def list_items(values):
+        return ''.join(f'<li>{escape(value)}</li>' for value in values)
+
+    steps = ''.join(
+        f'<li><details{" open" if i == 1 else ""}><summary><span aria-hidden="true">{i:02}</span>'
+        f'{escape(step["title"])}</summary><p>{escape(step["text"])}</p></details></li>'
+        for i, step in enumerate(guide['steps'], 1))
+    return template.substitute(
+        prefix='resource-' + item['slug'], number=f'{number:02}', total=f'{total:02}',
+        title=escape(item['catalog_title']), intro=escape(cover['intro']), closing=escape(cover['closing']),
+        image=escape(asset(cover['src'])), small=escape(asset(cover['small'])), alt=escape(cover['alt']),
+        arrow=render_icon('arrow-right', 'action-icon'), copy=render_icon('copy', 'action-icon'),
+        where=escape(guide['start']['where']), access=escape(guide['start']['access']),
+        preparation=list_items(guide['preparation']), tools=render_tools(guide), steps=steps,
+        quick_start=escape(item['quick_start']), checks=list_items(guide['checks']),
+        extension_title=escape(guide.get('extension_title', 'Pour poursuivre')),
+        extension=escape(guide['extension']), tip=escape(item['tips'][0]),
+        prompt_title=escape(prompt['title']), prompt=escape(prompt['text']), byline=byline)
 
 
 def render_resource(item, asset, standalone=False, byline=''):

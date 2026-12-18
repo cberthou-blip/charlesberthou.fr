@@ -4,6 +4,14 @@
   "resources": [
     {
       "slug": "organiser-repas-courses",
+      "updated": "2026-12-18",
+      "cover": {
+        "intro": "Chaque semaine, l’IA prépare mes menus, calcule mes besoins, tient compte de mes stocks et remplit mon panier sur le site de mon drive.",
+        "closing": "Je vérifie, je valide et je paie.",
+        "src": "/assets/resources/panier-drive.webp",
+        "small": "/assets/resources/panier-drive-720.webp",
+        "alt": "Un panier de drive rempli sur ordinateur, en attente de validation."
+      },
       "published": true,
       "kind": "usage",
       "icon": "shopping-basket",
