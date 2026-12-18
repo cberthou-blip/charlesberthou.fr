@@ -73,7 +73,7 @@ def article_audio(edition):
     minutes, seconds = divmod(round(duration), 60)
     template = Template((ROOT / 'templates/article-audio.html').read_text(encoding='utf-8'))
     return '\n' + template.substitute(
-        title=escape(edition['title']), src=escape(src), duration=duration,
+        title=escape(edition.get('audio_title', edition['title'])), src=escape(src), duration=duration,
         stamp=f'{minutes} min {seconds} s' if duration else '',
         peaks=','.join(map(str, peaks)), preload='none' if duration else 'metadata').rstrip()
 
@@ -214,10 +214,11 @@ def build():
         if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', e['slug']) or e['slug'] in slugs:
             raise ValueError('Identifiant d’article invalide ou dupliqué')
         slugs.add(e['slug'])
-        linkedin_url(e['url'])
-        if e['url'] in urls:
-            raise ValueError('Adresse d’article dupliquée')
-        urls.add(e['url'])
+        if 'url' in e:
+            linkedin_url(e['url'])
+            if e['url'] in urls:
+                raise ValueError('Adresse d’article dupliquée')
+            urls.add(e['url'])
         if date.fromisoformat(e['date']) > updated:
             raise ValueError('La date updated doit inclure le dernier article')
         for field in ('title', 'theme', 'summary', 'alt'):
@@ -347,6 +348,10 @@ def build():
                 'head': head + f'\n<link rel="stylesheet" href="{asset("/assets/passage/article-audio.css")}">',
                 'scripts': f'<script src="{asset("/assets/passage/article-audio.js")}" defer></script>',
             }
+        source_footer = ''
+        if 'url' in e:
+            source_link = link(e['url'], 'Publication d’origine sur LinkedIn')
+            source_footer = f'\n  <footer class="article-source">{source_link}</footer>'
         article_content = article_template.substitute(
             audio_player=player,
             theme=escape(e['theme']), article_title=escape(e['title']), author_name=escape(author['name']),
@@ -355,7 +360,7 @@ def build():
             related_guide='  ' + guide_teaser(related, 'related-guide-title') if related else '',
             summary=escape(e['summary']), image=image_tag(e, True, article=True), body=body['html'],
             references=references[e['slug']]['html'],
-            source_link=link(e['url'], 'Publication d’origine sur LinkedIn'),
+            source_footer=source_footer,
             next_url=articles.path(next_edition), next_title=escape(next_edition['title']))
         article_schema = {'@context': 'https://schema.org', '@graph': [
             {'@type': 'Article', '@id': url + '#article', 'url': url, 'mainEntityOfPage': url,
@@ -363,11 +368,17 @@ def build():
              'dateModified': e['integrated'],
              'author': {'@type': 'Person', **author}, 'inLanguage': 'fr-FR',
              'image': articles.SITE_URL + e['image']['src'], 'wordCount': body['words'],
-             'sameAs': e['url'], 'isPartOf': {'@type': 'CollectionPage', 'url': articles.ARCHIVE_URL, 'name': 'Le Passage IA'}},
+             **({'sameAs': e['url']} if 'url' in e else {}),
+             'isPartOf': {'@type': 'CollectionPage', 'url': articles.ARCHIVE_URL, 'name': 'Le Passage IA'}},
             {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': articles.SITE_URL + '/'},
                 {'@type': 'ListItem', 'position': 2, 'name': 'Articles', 'item': articles.ARCHIVE_URL},
                 {'@type': 'ListItem', 'position': 3, 'name': e['title'], 'item': url}]}]}
+        if player:
+            article_schema['@graph'][0]['audio'] = {
+                '@type': 'AudioObject', 'name': e.get('audio_title', e['title']),
+                'contentUrl': articles.SITE_URL + asset(f'/assets/passage/audio/{e["slug"]}.mp3'),
+                'encodingFormat': 'audio/mpeg', 'inLanguage': 'fr-FR'}
         article_pages[articles.path(e).lstrip('/') + 'index.html'] = render_page(article_content, **article_common,
             title=e['title'] + ' | Le Passage IA', description=e['summary'], canonical=url,
             robots='index, follow, max-image-preview:large', schema=article_schema,
@@ -383,7 +394,7 @@ def build():
 
 > Les articles et les usages de l’IA de {author['name']}, sur le travail, les organisations, la société et le quotidien.
 
-Les articles complets du Passage IA sont lisibles sur ce site. Ils sont également publiés sur LinkedIn, où l’abonnement à la newsletter est proposé.
+Les articles complets du Passage IA sont lisibles sur ce site. L’abonnement à la newsletter est proposé sur LinkedIn.
 
 - [Tous les articles]({articles.ARCHIVE_URL})
 - [Newsletter Le Passage IA]({newsletter})
@@ -404,7 +415,9 @@ Les articles complets du Passage IA sont lisibles sur ce site. Ils sont égaleme
         **guide_pages,
         'llms.txt': llms,
         'llms-full.txt': llms + '\n## Articles\n\n' + '\n\n'.join(
-            f'### {e["title"]}\n\nAuteur : {author["name"]}\nDate de publication : {e["date"]}\nMise à jour : {e["integrated"]}\nArticle : {articles.SITE_URL + articles.path(e)}\nPublication LinkedIn : {e["url"]}\n\n{bodies[e["slug"]]["text"]}{references[e["slug"]]["text"]}'
+            f'### {e["title"]}\n\nAuteur : {author["name"]}\nDate de publication : {e["date"]}\nMise à jour : {e["integrated"]}\nArticle : {articles.SITE_URL + articles.path(e)}'
+            + (f'\nPublication LinkedIn : {e["url"]}' if 'url' in e else '')
+            + f'\n\n{bodies[e["slug"]]["text"]}{references[e["slug"]]["text"]}'
             for e in editions) + '\n' + resources_full,
         'sitemap.xml': '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'  <url><loc>{url}</loc><lastmod>{modified.isoformat()}</lastmod></url>' for url, modified in sitemap_entries) + '\n</urlset>\n',
         '404.html': render_page('<main id="contenu" class="return-page shell" tabindex="-1"><p class="eyebrow">Le Passage IA · 404</p><h1>Le chemin a changé.</h1><p>Cette page n’est plus disponible. Retrouvez les articles et les ressources du Passage IA.</p><a class="button" href="/">Revenir à l’accueil <span aria-hidden="true">→</span></a></main>', **common,

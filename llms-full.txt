@@ -2,7 +2,7 @@
 
 > Les articles et les usages de l’IA de Charles Berthou, sur le travail, les organisations, la société et le quotidien.
 
-Les articles complets du Passage IA sont lisibles sur ce site. Ils sont également publiés sur LinkedIn, où l’abonnement à la newsletter est proposé.
+Les articles complets du Passage IA sont lisibles sur ce site. L’abonnement à la newsletter est proposé sur LinkedIn.
 
 - [Tous les articles](https://lepassageia.fr/articles/)
 - [Newsletter Le Passage IA](https://www.linkedin.com/newsletters/le-passage-ia-7476925573986988032)
@@ -28,6 +28,83 @@ Des modes d’emploi, outils, étapes et prompts issus de mes usages personnels 
 - [Articles, guides et prompts](https://lepassageia.fr/llms-full.txt)
 
 ## Articles
+
+### C’est l’intention qui compte…
+
+Auteur : Charles Berthou
+Date de publication : 2026-12-18
+Mise à jour : 2026-12-18
+Article : https://lepassageia.fr/articles/cest-lintention-qui-compte/
+
+Il est assez rare, lorsque l’on vient de recevoir exactement ce que l’on souhaitait pour Noël, de remercier la personne qui nous l’a offert en lui précisant que c’est l’intention qui compte.
+
+Nous réservons généralement cette délicate attention à celui qui s’est trompé…
+
+En 2012, deux chercheurs, Yan Zhang et Nicholas Epley, ont eu la curiosité de vérifier dans quelles circonstances nous étions sensibles au soin apporté au choix d’un cadeau.
+
+Ils ont proposé à 336 visiteurs du musée des Sciences et de l’Industrie de Chicago de participer à une expérience. Certains devaient réfléchir soigneusement à ce qui ferait plaisir au destinataire de leur cadeau. D’autres pouvaient s’en remettre au hasard. Les personnes qui recevaient les cadeaux connaissaient les consignes données à celles qui les avaient choisis.
+
+Lorsque le cadeau leur plaisait, le soin apporté à son choix ne faisait guère de différence dans la reconnaissance qu’elles exprimaient. En revanche, lorsqu’un proche leur offrait un cadeau relativement décevant, elles l’appréciaient davantage si elles savaient qu’il l’avait choisi avec soin.
+
+À une semaine de Noël, l’intelligence artificielle pourrait nous conduire à examiner une situation assez différente. Nous pourrions recevoir un cadeau particulièrement bien choisi et avoir quelques doutes sur l’attention que nous a portée celui qui nous l’a offert.
+
+Selon une enquête réalisée cet automne par Morning Consult pour Visa auprès de plus de mille adultes en France, un quart des personnes interrogées se disaient susceptibles d’utiliser l’intelligence artificielle pour trouver des idées de cadeaux à l’occasion des fêtes de fin d’année.
+
+ChatGPT peut vous interroger sur les goûts de vos proches, rechercher des produits sur Internet et comparer leurs caractéristiques. Lorsque sa mémoire est activée, il peut également s’appuyer sur certaines informations issues de vos conversations précédentes, sans nécessairement en avoir conservé tous les détails.
+
+Imaginons qu’au mois de juin dernier, vous ayez sollicité son aide pour préparer un discours à l’occasion des noces d’or de vos parents. Parmi les souvenirs d’enfance que vous lui avez racontés figure celui de votre père, condamné à lire chaque soir à votre petite sœur le même livre, dont vous avez précisé le titre. Il lui arrivait de sauter quelques pages pour abréger la lecture, tentative généralement infructueuse puisque votre sœur le connaissait par cœur.
+
+Six mois plus tard, en panne d’inspiration pour Noël, vous demandez à votre assistant de vous suggérer quelques idées de cadeaux pour elle. Supposons qu’il retrouve cette conversation et vous propose de rechercher chez un bouquiniste l’édition qu’elle possédait à l’époque.
+
+Vendredi matin, votre sœur ouvre son paquet. « Tu t’en es souvenu ! »
+
+Au mois de juin, incontestablement. Au mois de décembre, c’est un peu plus compliqué…
+
+Nous confions depuis longtemps à des objets le soin de soulager notre mémoire. Nous nous réjouissons que nos proches aient pensé à nous le jour de notre anniversaire, tout en sachant pertinemment que, pour un certain nombre d’entre eux, leur téléphone y a pensé le premier.
+
+Il existe toutefois une différence intéressante entre ces deux situations. Lorsque nous notons au mois de juin une idée de cadeau pour Noël, nous pouvons nous permettre de l’oublier jusqu’en décembre. Notre téléphone se chargera de nous la rappeler.
+
+Or, en préparant votre discours, vous souhaitiez simplement faire sourire vos parents à l’occasion de leur anniversaire de mariage. À aucun moment vous n’aviez envisagé d’offrir ce livre à votre sœur. C’est l’intelligence artificielle qui, six mois plus tard, a fait le rapprochement.
+
+Dans une étude publiée en juin dernier, deux chercheurs japonais, Tomohiro Ioku et Eiichiro Watamura, ont demandé à 567 participants d’imaginer qu’ils recevaient un cadeau dont le choix avait été suggéré par une intelligence artificielle ou par une autre personne. Sur une échelle de 1 à 7, la reconnaissance qu’ils pensaient éprouver envers celui qui leur offrait le cadeau atteignait en moyenne 4,32 lorsque l’idée venait de l’IA, contre 4,75 lorsqu’elle venait d’un être humain.
+
+L’écart reste modeste et il s’agissait de situations imaginées. Dans les deux cas, celui qui offrait le cadeau avait pourtant demandé conseil.
+
+Si votre mère vous avait suggéré de retrouver ce livre, vous auriez probablement suivi son conseil sans avoir le sentiment de diminuer la valeur de votre cadeau.
+
+D’ailleurs, que l’idée vous soit venue spontanément, qu’elle vous ait été soufflée par votre mère ou suggérée par ChatGPT, votre intention était la même. Vous souhaitiez faire plaisir à votre sœur.
+
+L’attention que nous portons aux autres précède quelquefois de très loin l’intention de leur faire plaisir. Lorsque nous découvrons à Noël deux places pour un spectacle dont nous avions parlé en passant, plusieurs mois auparavant, une partie de notre plaisir vient de ce que quelqu’un nous écoutait, ce jour-là, alors que nous ne lui demandions rien.
+
+Il arrive aussi que les choses se passent dans l’ordre inverse.
+
+Pour leur dernière expérience, Zhang et Epley ont réuni 150 visiteurs du musée, chacun faisant équipe avec une personne qu’il ne connaissait pas. Après une brève rencontre, l’un des deux devait choisir un cadeau pour l’autre, avec soin ou au hasard. Les chercheurs ont ensuite interrogé les deux participants sur le sentiment de proximité qu’ils éprouvaient l’un envers l’autre.
+
+Ceux qui avaient réfléchi à ce qui pourrait faire plaisir à leur interlocuteur se sentaient plus proches de lui que ceux qui avaient choisi au hasard. Les chercheurs n’ont pas observé le même effet chez les personnes qui recevaient les cadeaux.
+
+L’expérience réunissait des inconnus et ne permet évidemment pas de tirer de conclusions sur l’évolution de nos relations familiales. Elle invite néanmoins à regarder d’un peu plus près ce que nous faisons pendant les semaines qui précèdent Noël.
+
+Il nous arrive de chercher assez longtemps ce qui pourrait faire plaisir à des personnes que nous connaissons pourtant depuis vingt, trente ou quarante ans. Nous repensons aux dernières conversations que nous avons eues avec elles, à ce qui les préoccupait, aux projets dont elles nous ont parlé et dont nous avons parfois oublié de prendre des nouvelles.
+
+Nous choisissons un cadeau pour témoigner à quelqu’un de l’attention que nous lui portons. Il se pourrait que le simple fait de chercher ce qui lui ferait plaisir contribue à entretenir cette attention.
+
+En nous suggérant d’emblée le bon cadeau, l’intelligence artificielle pourrait nous épargner toute cette réflexion. Elle pourrait tout aussi bien la provoquer. En expliquant à ChatGPT pourquoi aucune de ses dix premières suggestions ne conviendrait à votre sœur, vous aurez peut-être davantage pensé à elle qu’en parcourant les rayons d’un grand magasin le 24 décembre après-midi.
+
+Vous pourriez passer deux heures sur Internet à comparer les prix de ce livre sans penser une seule fois à votre sœur. Il suffirait peut-être d’apercevoir la couverture que l’intelligence artificielle vient de retrouver pour entendre à nouveau la petite voix qui protestait parce que votre père avait encore sauté une page.
+
+Et si, en retrouvant grâce à elle le livre préféré de votre sœur lorsqu’elle avait six ans, vous vous apercevez que vous n’avez absolument aucune idée de ce qu’elle aime lire aujourd’hui, elle vous aura peut-être rendu un deuxième service…
+
+Le Passage IA, à hauteur humaine
+
+Lecture enregistrée pour l’édition du 20 décembre avec la voix de synthèse de Nathalie C’est l’intention qui compte… · elevenlabs.io
+
+Sources et repères
+
+- [Yan Zhang et Nicholas Epley, 2012](https://web2-bschool.nus.edu.sg/wp-content/uploads/media_rp/publications/we48l1424841808.pdf) : Les expériences menées à Chicago sur le soin apporté au choix d’un cadeau et le sentiment de proximité.
+- [Morning Consult pour Visa, décembre 2026](https://www.visa.fr/visa/newsroom/press-releases.3487095.html) : Enquête auprès de 1 047 adultes en France sur leurs intentions d’achat pour les fêtes.
+- [OpenAI, la recherche d’achats dans ChatGPT](https://openai.com/fr-FR/index/chatgpt-shopping-research/) : Questions sur les préférences et comparaison de produits.
+- [OpenAI, la mémoire de ChatGPT](https://help.openai.com/fr-fr/articles/8590148-memory-in-chatgpt) : Ce que l’assistant peut retenir des conversations précédentes, selon les réglages choisis.
+- [Tomohiro Ioku et Eiichiro Watamura, juin 2026](https://www.jstage.jst.go.jp/article/jaiop/39/2/39_211/_article/-char/en) : Étude auprès de 567 participants sur la reconnaissance qu’ils pensent éprouver à la réception d’un cadeau suggéré par une IA ou par une personne.
 
 ### Fumer en attendant que l’IA guérisse le cancer
 

@@ -1,11 +1,54 @@
 {
-  "updated": "2026-11-08",
+  "updated": "2026-12-18",
   "newsletter_url": "https://www.linkedin.com/newsletters/le-passage-ia-7476925573986988032",
   "author": {
     "name": "Charles Berthou",
     "url": "https://fr.linkedin.com/in/charlesberthou"
   },
   "editions": [
+    {
+      "slug": "cest-lintention-qui-compte",
+      "title": "C’est l’intention qui compte…",
+      "date": "2026-12-18",
+      "theme": "IA & vie quotidienne",
+      "summary": "Nous pourrions recevoir un cadeau particulièrement bien choisi et nous demander si celui qui nous l’a offert a beaucoup pensé à nous.",
+      "alt": "Un livre bleu orné d’un lièvre doré apparaît sous le papier cadeau. Dans les plis du papier, un père en fait la lecture à sa fille.",
+      "image": {
+        "src": "/assets/passage/cest-lintention-qui-compte.webp",
+        "width": 1672,
+        "height": 941
+      },
+      "body": "articles/cest-lintention-qui-compte.html",
+      "audio_title": "C’est l’intention qui compte… · elevenlabs.io",
+      "integrated": "2026-12-18",
+      "sources": [
+        {
+          "title": "Yan Zhang et Nicholas Epley, 2012",
+          "url": "https://web2-bschool.nus.edu.sg/wp-content/uploads/media_rp/publications/we48l1424841808.pdf",
+          "note": "Les expériences menées à Chicago sur le soin apporté au choix d’un cadeau et le sentiment de proximité."
+        },
+        {
+          "title": "Morning Consult pour Visa, décembre 2026",
+          "url": "https://www.visa.fr/visa/newsroom/press-releases.3487095.html",
+          "note": "Enquête auprès de 1 047 adultes en France sur leurs intentions d’achat pour les fêtes."
+        },
+        {
+          "title": "OpenAI, la recherche d’achats dans ChatGPT",
+          "url": "https://openai.com/fr-FR/index/chatgpt-shopping-research/",
+          "note": "Questions sur les préférences et comparaison de produits."
+        },
+        {
+          "title": "OpenAI, la mémoire de ChatGPT",
+          "url": "https://help.openai.com/fr-fr/articles/8590148-memory-in-chatgpt",
+          "note": "Ce que l’assistant peut retenir des conversations précédentes, selon les réglages choisis."
+        },
+        {
+          "title": "Tomohiro Ioku et Eiichiro Watamura, juin 2026",
+          "url": "https://www.jstage.jst.go.jp/article/jaiop/39/2/39_211/_article/-char/en",
+          "note": "Étude auprès de 567 participants sur la reconnaissance qu’ils pensent éprouver à la réception d’un cadeau suggéré par une IA ou par une personne."
+        }
+      ]
+    },
     {
       "slug": "fumer-en-attendant-que-lia-guerisse-le-cancer",
       "title": "Fumer en attendant que l’IA guérisse le cancer",

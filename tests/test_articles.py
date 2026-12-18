@@ -31,7 +31,11 @@ class ArticleTests(unittest.TestCase):
                 self.assertIn(body['html'], page)
                 self.assertGreater(body['words'], 400)
                 self.assertIn(body['text'], self.outputs['llms-full.txt'])
-                self.assertIn(escape(edition['url']), page)
+                if 'url' in edition:
+                    self.assertIn(escape(edition['url']), page)
+                else:
+                    self.assertNotIn('Publication d’origine sur LinkedIn', page)
+                    self.assertNotIn('class="article-source"', page)
                 self.assertNotIn('Recommandé par LinkedIn', page)
                 self.assertFalse(any(tag == 'iframe' for tag, _ in doc.tags))
                 self.assertIn(('link', {'rel': 'canonical', 'href': articles.SITE_URL + path}), doc.tags)
@@ -41,7 +45,14 @@ class ArticleTests(unittest.TestCase):
                 item = data['@graph'][0]
                 self.assertEqual(item['headline'], edition['title'])
                 self.assertEqual(item['datePublished'], edition['date'])
-                self.assertEqual(item['sameAs'], edition['url'])
+                if 'url' in edition:
+                    self.assertEqual(item['sameAs'], edition['url'])
+                else:
+                    self.assertNotIn('sameAs', item)
+                if 'audio_title' in edition:
+                    self.assertEqual(item['audio']['name'], edition['audio_title'])
+                    self.assertIn('<audio ', page)
+                    self.assertIn(item['audio']['contentUrl'].removeprefix(articles.SITE_URL), page)
                 self.assertEqual(item['mainEntityOfPage'], articles.SITE_URL + path)
                 self.assertEqual(item['wordCount'], body['words'])
 

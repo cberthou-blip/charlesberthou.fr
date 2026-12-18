@@ -1,6 +1,6 @@
 # Le Passage IA · lepassageia.fr
 
-Site éditorial statique de Charles Berthou, publié sur GitHub Pages depuis `main`. Il réunit huit articles complets, dix guides d’usage de l’IA et sept astuces. La newsletter reste disponible sur LinkedIn.
+Site éditorial statique de Charles Berthou, publié sur GitHub Pages depuis `main`. Il réunit neuf articles complets, dix guides d’usage de l’IA et sept astuces. La newsletter reste disponible sur LinkedIn.
 
 ## Structure
 
@@ -54,7 +54,7 @@ Les champs obligatoires sont `slug`, `title`, `date`, `theme`, `url`, `summary`,
 
 Les fragments admettent `p`, `h2`, `h3`, `blockquote`, `ul`, `ol`, `li`, `strong`, `em`, `a`, `br` et `hr`. Les liens pointent vers une URL HTTPS ou un article local existant. Les scripts, événements, iframes et balises déséquilibrées bloquent la génération.
 
-Les textes proviennent des publications publiques de Charles sur LinkedIn, intégrées en octobre et novembre 2026. Les sources et repères ajoutés le 22 octobre précisent leur contexte. Les métadonnées conservent le lien vers la publication d’origine. La durée de lecture est indicative, à raison de 220 mots par minute.
+Les huit premiers textes proviennent des publications publiques de Charles sur LinkedIn, intégrées en octobre et novembre 2026. Une édition peut paraître sur le site avant sa diffusion sur LinkedIn. Omettre le champ `url` tant que le lien LinkedIn est inconnu, puis l’ajouter quand il est disponible. La durée de lecture est indicative, à raison de 220 mots par minute.
 
 ### Ajouter une version audio
 
