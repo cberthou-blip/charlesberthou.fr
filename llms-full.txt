@@ -40,65 +40,39 @@ Fin 2022, nous nous amusions à demander à ChatGPT de rédiger un poème pour l
 
 Un mois plus tôt, un mathématicien d’Anthropic avait proposé avec l’aide de Claude une démonstration de l’hypothèse de Riemann, une énigme sur les nombres premiers posée en 1859. Un logiciel en a vérifié la logique. Les mathématiciens l’examinent encore.
 
-Il est tout de même assez curieux qu’après avoir beaucoup ri des erreurs de l’intelligence artificielle, nous commencions à nous inquiéter de ses réussites. « Ne pas rire, ne pas pleurer, mais comprendre. » C’est ainsi que l’on résume souvent un passage du Traité politique de Spinoza.
+Il est tout de même assez curieux qu’après avoir beaucoup ri des erreurs de l’intelligence artificielle, nous commencions à nous inquiéter de ses réussites.
 
-Le philosophe s’intéressait alors aux actions humaines. Or, parmi toutes celles que nous commençons à déléguer à l’intelligence artificielle, il en est une qui mérite particulièrement notre attention, puisqu’elle consiste à concevoir l’intelligence artificielle elle-même.
+« Ne pas rire, ne pas pleurer, mais comprendre. » C’est ainsi que l’on résume souvent un passage du Traité politique de Spinoza. Le philosophe s’intéressait alors aux actions humaines. Or, parmi toutes celles que nous commençons à déléguer à l’intelligence artificielle, il en est une qui mérite particulièrement notre attention, puisqu’elle consiste à concevoir l’intelligence artificielle elle-même.
 
-Du prompt au harnais
+Souvenez-vous du temps que nous avons passé, fin 2022, à chercher comment nous adresser à ChatGPT. Il fallait, nous disait-on, apprendre à rédiger de bons prompts, autrement dit de bonnes consignes. Dès 2023, nous pouvions lui parler et lui montrer des images. En 2024 apparaissaient les premiers modèles capables de raisonner par étapes et, en 2025, les premiers agents IA capables d’utiliser un ordinateur pour effectuer une partie de notre travail.
 
-Souvenez-vous du temps que nous avons passé, fin 2022, à chercher comment nous adresser à ChatGPT. Il fallait, nous disait-on, apprendre à rédiger de bons prompts, autrement dit de bonnes consignes. Dès 2023, nous pouvions lui parler et lui montrer des images.
+En 2026, nous sommes progressivement passés du prompt au harnais. Le terme est assez curieux. Vous pouvez aujourd’hui adresser exactement la même demande au même modèle d’intelligence artificielle et obtenir, selon l’application utilisée, une explication sur la manière de réaliser un travail ou le travail réalisé. La différence tient souvent à ce que les ingénieurs appellent le harnais, c’est-à-dire l’environnement informatique qui permet à l’IA d’accéder à vos outils, de conserver la mémoire de ses travaux et de poursuivre une mission en votre absence, dans les limites que vous lui avez fixées. Depuis début décembre, les abonnés à ChatGPT Plus disposent en France d’un assistant personnel de ce type, baptisé « dot ».
 
-En 2024 apparaissaient les premiers modèles capables de raisonner par étapes et, en 2025, les premiers agents IA capables d’utiliser un ordinateur pour effectuer une partie de notre travail. En 2026, nous sommes progressivement passés du prompt au harnais. Le terme est assez curieux.
+Chez OpenAI, les chercheurs ont mesuré ce qu’ils parvenaient eux-mêmes à déléguer à ces agents. Parmi les tâches qui leur auraient demandé deux à quatre heures de travail, les agents en réalisaient seuls 23 % en mars 2026, contre 46 % en octobre. L’un des concepteurs de GPT‑6.2 Astra raconte même qu’une de ses idées n’a réellement fonctionné qu’après une modification suggérée par Codex, l’IA qui l’aidait à programmer.
 
-Vous pouvez aujourd’hui adresser exactement la même demande au même modèle d’intelligence artificielle et obtenir, selon l’application utilisée, une explication sur la manière de réaliser un travail, ou le travail réalisé. La différence tient souvent à ce que les ingénieurs appellent le harnais, c’est-à-dire l’environnement informatique qui permet à l’IA d’accéder à vos outils, de conserver la mémoire de ses travaux et de poursuivre une mission en votre absence, dans les limites que vous lui avez fixées.
+Que ces chercheurs gagnent du temps grâce à l’intelligence artificielle n’a rien de très surprenant. La particularité de leur métier, c’est qu’ils consacrent une partie du temps gagné à améliorer l’outil qui leur en a fait gagner.
 
-Depuis début décembre, les abonnés à ChatGPT Plus disposent en France d’un assistant personnel de ce type, baptisé « dot ».
-
-Cinq ans de progrès en douze mois ?
-
-Chez OpenAI, les chercheurs ont mesuré ce qu’ils parvenaient eux-mêmes à déléguer à ces agents. Parmi les tâches qui leur auraient demandé deux à quatre heures de travail, les agents en réalisaient seuls 23 % en mars 2026, contre 46 % en octobre.
-
-L’un des concepteurs de GPT-6.2 Astra raconte même qu’une de ses idées n’a réellement fonctionné qu’après une modification suggérée par Codex, l’IA qui l’aidait à programmer. Que ces chercheurs gagnent du temps grâce à l’intelligence artificielle n’a rien de très surprenant. La particularité de leur métier, c’est qu’ils consacrent une partie du temps gagné à améliorer l’outil qui leur en a fait gagner.
-
-Imaginons qu’ils parviennent ainsi à mettre au point une nouvelle génération d’IA avec six mois d’avance. Ils disposent alors, six mois plus tôt que prévu, d’un outil plus performant pour concevoir la suivante. Si le phénomène se répète, les délais entre deux générations pourraient se réduire considérablement.
-
-C’est le principe de l’auto-amélioration récursive, ou RSI, pour Recursive Self-Improvement. Les auteurs du scénario AI 2027 envisagent ainsi, sur certains tests, l’équivalent de quatre à cinq années de progrès dans la seule année 2027, au rythme observé en 2024 et 2025. La marge d’incertitude est immense.
-
-Vers la singularité ?
+Imaginons qu’ils parviennent ainsi à mettre au point une nouvelle génération d’IA avec six mois d’avance. Ils disposent alors, six mois plus tôt que prévu, d’un outil plus performant pour concevoir la suivante. Si le phénomène se répète, les délais entre deux générations pourraient se réduire considérablement. C’est le principe de l’auto-amélioration récursive, ou RSI pour Recursive Self-Improvement. Les auteurs du scénario AI 2027 envisagent ainsi, sur certains tests, l’équivalent de quatre à cinq années de progrès dans la seule année 2027, au rythme observé en 2024 et 2025. La marge d’incertitude est immense.
 
 Nous nous sommes beaucoup interrogés sur la date à laquelle apparaîtrait une intelligence artificielle générale, ou IAG, aussi polyvalente que nous, puis une superintelligence capable de surpasser les meilleurs d’entre nous dans presque tous les domaines. Nous aurions peut-être dû nous intéresser davantage au temps qui pourrait séparer les deux.
 
-Des progrès si rapides qu’il deviendrait difficile d’en anticiper les conséquences, c’est l’un des scénarios de la singularité technologique. En octobre, devant le Fonds monétaire international, Jack Clark, cofondateur d’Anthropic, estimait que nous en vivions déjà les premières étapes.
-
-En décembre, il donnait à l’IA une chance sur deux de pouvoir concevoir seule sa remplaçante dès 2027. Il ajoutait qu’il serait préférable de ne pas la laisser faire.
-
-Le pari à gagner
+Des progrès si rapides qu’il deviendrait difficile d’en anticiper les conséquences, c’est l’un des scénarios de la singularité technologique. En octobre, devant le Fonds monétaire international, Jack Clark, cofondateur d’Anthropic, estimait que nous en vivions déjà les premières étapes. En décembre, il donnait à l’IA une chance sur deux de pouvoir concevoir seule sa remplaçante dès 2027. Il ajoutait qu’il serait préférable de ne pas la laisser faire.
 
 Les chercheurs travaillent notamment sur l’alignement, c’est-à-dire la capacité d’une IA à respecter nos intentions, y compris dans des situations imprévues. Encore faut-il que nous soyons d’accord entre nous sur ce que nous souhaitons lui permettre de faire.
 
-En février, Anthropic et le Pentagone n’ont pas réussi à s’entendre. L’entreprise voulait exclure toute utilisation de son IA à des fins de surveillance de masse des Américains ou de pilotage d’armes entièrement autonomes. OpenAI a signé son propre accord, estimant avoir obtenu des garanties suffisantes sur ces deux points.
-
-En juillet, plus de 1 300 salariés de laboratoires d’IA, dont OpenAI et Anthropic, ont appelé à une coopération internationale pour pouvoir ralentir la course si nécessaire. En août, OpenAI a révélé avoir suspendu pendant deux semaines une partie de l’entraînement de ses modèles pour renforcer leur sécurité.
-
-Et nous ?
+En février, Anthropic et le Pentagone n’ont pas réussi à s’entendre. L’entreprise voulait exclure toute utilisation de son IA à des fins de surveillance de masse des Américains ou de pilotage d’armes entièrement autonomes. OpenAI a signé son propre accord, estimant avoir obtenu des garanties suffisantes sur ces deux points. En juillet, plus de 1 300 salariés de laboratoires d’IA, dont OpenAI et Anthropic, ont appelé à une coopération internationale pour pouvoir ralentir la course si nécessaire. En août, OpenAI a révélé avoir suspendu pendant deux semaines une partie de l’entraînement de ses modèles pour renforcer leur sécurité.
 
 Pour ceux qui doutent de notre capacité à nous entendre, 2027 sera aussi l’année des quarante ans du protocole de Montréal. Tous les pays du monde ont ratifié cet accord qui a organisé le remplacement des gaz responsables de la dégradation de la couche d’ozone. Celle-ci se reconstitue. On se souvient plus facilement des catastrophes qui ont eu lieu que de celles qu’on a su éviter.
 
-Quatre ans après l’arrivée de ChatGPT, certains d’entre nous confient déjà quotidiennement une partie de leur travail à l’intelligence artificielle quand d’autres hésitent encore à lui poser leur première question. Si les progrès s’accélèrent, cet écart risque de se creuser considérablement.
-
-Nul besoin pourtant d’avoir fait de grandes études pour s’y intéresser. Un peu de curiosité, quelques ratés et, bien souvent, quelqu’un à côté de soi suffisent pour commencer. C’est tout le rôle des passeurs d’IA.
+Quatre ans après l’arrivée de ChatGPT, certains d’entre nous confient déjà quotidiennement une partie de leur travail à l’intelligence artificielle quand d’autres hésitent encore à lui poser leur première question. Si les progrès s’accélèrent, cet écart risque de se creuser considérablement. Nul besoin pourtant d’avoir fait de grandes études pour s’y intéresser. Un peu de curiosité, quelques ratés et, bien souvent, quelqu’un à côté de soi suffisent pour commencer. C’est tout le rôle des passeurs d’IA.
 
 En 2027, consacrons autant d’énergie à rendre l’intelligence artificielle accessible à tous qu’à la rendre toujours plus intelligente.
 
-Et si, au repas du Nouvel An, votre tante vous tend son téléphone en demandant « Tu peux t’en occuper ? », répondez-lui « On le fait ensemble ? »
-
-Vous voilà passeur à votre tour.
+Et si, au repas du Nouvel An, votre tante vous tend son téléphone en demandant « Tu peux t’en occuper ? », répondez-lui « On le fait ensemble ? » Vous voilà passeur à votre tour.
 
 Pour le lave-vaisselle, la question reste ouverte…
 
 Le Passage IA, à hauteur humaine.
-
-Adaptation de l’article en podcast à deux voix de synthèse avec NotebookLM.
 
 ### C’est l’intention qui compte…
 

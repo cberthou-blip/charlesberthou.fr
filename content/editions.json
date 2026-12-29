@@ -12,6 +12,7 @@
       "date": "2026-12-29",
       "theme": "IA & société",
       "summary": "Il y a quatre ans, nous nous demandions ce que l’intelligence artificielle allait changer dans nos vies. Nous avions peut-être sous-estimé ce qu’elle allait changer dans le travail de ses propres concepteurs. Voilà pourquoi tout pourrait s’accélérer en 2027.",
+      "italic_lead": true,
       "alt": "À sa table, un homme dessine une main mécanique qui, crayon en main, esquisse à son tour une autre main sur un plan bleu.",
       "image": {
         "src": "/assets/passage/le-passage-a-2027.webp",

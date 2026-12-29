@@ -352,13 +352,16 @@ def build():
         if 'url' in e:
             source_link = link(e['url'], 'Publication d’origine sur LinkedIn')
             source_footer = f'\n  <footer class="article-source">{source_link}</footer>'
+        lead = escape(e['summary'])
+        if e.get('italic_lead') is True:
+            lead = f'<em>{lead}</em>'
         article_content = article_template.substitute(
             audio_player=player,
             theme=escape(e['theme']), article_title=escape(e['title']), author_name=escape(author['name']),
             date=e['date'], date_label=date_label(e['date']), minutes=body['minutes'],
             update_note=update_note, archive_link='/articles/#edition-' + e['slug'],
             related_guide='  ' + guide_teaser(related, 'related-guide-title') if related else '',
-            summary=escape(e['summary']), image=image_tag(e, True, article=True), body=body['html'],
+            summary=lead, image=image_tag(e, True, article=True), body=body['html'],
             references=references[e['slug']]['html'],
             source_footer=source_footer,
             next_url=articles.path(next_edition), next_title=escape(next_edition['title']))
