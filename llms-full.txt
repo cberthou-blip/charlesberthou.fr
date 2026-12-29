@@ -72,7 +72,17 @@ Et si, au repas du Nouvel An, votre tante vous tend son téléphone en demandant
 
 Pour le lave-vaisselle, la question reste ouverte…
 
-Le Passage IA, à hauteur humaine.
+Le Passage IA, à hauteur humaine
+
+Podcast réalisé pour l’édition du 29 décembre avec deux voix de synthèse Le passage à 2027 · NotebookLM
+
+Sources et repères
+
+- [Figure, 22 décembre 2026](https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale) : Comment 400 robots apprennent ensemble à remplir un lave-vaisselle.
+- [Lean et Mathlib, 21 novembre 2026](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) : Les vérifications effectuées sur la démonstration de l’hypothèse de Riemann proposée par Levent Alpöge.
+- [OpenAI, 18 novembre 2026](https://openai.com/index/research-acceleration-jagged-frontier/) : La part des tâches de recherche que les agents accomplissent seuls et le rôle de Codex dans la conception de GPT‑6.2 Astra.
+- [AI Futures Project, 10 novembre 2026](https://blog.aifutures.org/p/q35-timelines-update-looks-like-the) : En annexe, le calcul des quatre à cinq années de progrès envisagées pour 2027 et les incertitudes de cette projection.
+- [Programme des Nations unies pour l’environnement, 9 janvier 2023](https://www.unep.org/fr/actualites-et-recits/communique-de-presse/la-reconstitution-de-la-couche-dozone-est-en-bonne-voie) : Les effets du protocole de Montréal sur la reconstitution de la couche d’ozone.
 
 ### C’est l’intention qui compte…
 

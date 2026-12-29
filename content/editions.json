@@ -21,7 +21,34 @@
       },
       "body": "articles/le-passage-a-2027.html",
       "audio_title": "Le passage à 2027 · Podcast à deux voix avec NotebookLM",
-      "integrated": "2026-12-29"
+      "integrated": "2026-12-29",
+      "sources": [
+        {
+          "title": "Figure, 22 décembre 2026",
+          "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale",
+          "note": "Comment 400 robots apprennent ensemble à remplir un lave-vaisselle."
+        },
+        {
+          "title": "Lean et Mathlib, 21 novembre 2026",
+          "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+          "note": "Les vérifications effectuées sur la démonstration de l’hypothèse de Riemann proposée par Levent Alpöge."
+        },
+        {
+          "title": "OpenAI, 18 novembre 2026",
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+          "note": "La part des tâches de recherche que les agents accomplissent seuls et le rôle de Codex dans la conception de GPT‑6.2 Astra."
+        },
+        {
+          "title": "AI Futures Project, 10 novembre 2026",
+          "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+          "note": "En annexe, le calcul des quatre à cinq années de progrès envisagées pour 2027 et les incertitudes de cette projection."
+        },
+        {
+          "title": "Programme des Nations unies pour l’environnement, 9 janvier 2023",
+          "url": "https://www.unep.org/fr/actualites-et-recits/communique-de-presse/la-reconstitution-de-la-couche-dozone-est-en-bonne-voie",
+          "note": "Les effets du protocole de Montréal sur la reconstitution de la couche d’ozone."
+        }
+      ]
     },
     {
       "slug": "cest-lintention-qui-compte",
