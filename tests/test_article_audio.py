@@ -52,6 +52,33 @@ class ArticleAudioTests(unittest.TestCase):
         self.assertIn(controls[0]['src'], doc.links)
         self.assertIn('preload="metadata"', page)
 
+    def test_player_distinguishes_episode_from_show_and_escapes_urls(self):
+        self.track.write_bytes(b'ID3-test')
+        urls = [url for name, url in build.PODCASTS.values()]
+        player = build.article_audio(self.edition)
+        self.assertIn('Retrouver le podcast sur', player)
+        self.assertEqual(Document(player).links[-3:], urls)
+        episode = 'https://podcasts.apple.com/fr/podcast/test/id123?i=456&l=fr'
+        player = build.article_audio(dict(self.edition, podcast_links={'applepodcasts': episode}))
+        self.assertIn('Écouter aussi sur', player)
+        self.assertIn('i=456&amp;l=fr', player)
+        self.assertEqual(Document(player).links[-1], episode)
+        self.assertFalse(set(urls) & set(Document(player).links))
+
+    def test_podcast_links_reject_an_untrusted_destination(self):
+        for value in ('javascript:alert(1)', 'https://open.spotify.com.example.org/show/test'):
+            with self.assertRaises(ValueError):
+                build.podcast_links({'spotify': value})
+
+    def test_show_logos_have_accessible_names_and_protected_links(self):
+        doc = Document(build.podcast_links(icons=True))
+        links = [attrs for tag, attrs in doc.tags if tag == 'a']
+        self.assertEqual(len(links), 3)
+        for link, (name, url) in zip(links, build.PODCASTS.values()):
+            self.assertIn(name, link['aria-label'])
+            self.assertEqual(link['href'], url)
+            self.assertIn('noopener', link['rel'])
+
     def test_waveform_matches_recording_and_is_safe(self):
         self.track.write_bytes(b'ID3-test')
         info = {'duration': 63.65, 'peaks': [3, 10, 100],

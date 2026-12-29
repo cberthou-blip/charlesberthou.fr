@@ -21,6 +21,11 @@
       },
       "body": "articles/le-passage-a-2027.html",
       "audio_title": "Le passage à 2027 · Podcast à deux voix avec NotebookLM",
+      "podcast_links": {
+        "spotify": "https://open.spotify.com/episode/3oTDCPYtD9pjXBVKb3mTMx",
+        "applepodcasts": "https://podcasts.apple.com/fr/podcast/le-passage-%C3%A0-2027/id6853693508?i=1000809968016",
+        "deezer": "https://www.deezer.com/episode/985210841"
+      },
       "integrated": "2026-12-29",
       "sources": [
         {

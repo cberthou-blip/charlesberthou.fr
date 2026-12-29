@@ -23,8 +23,15 @@
 .listen .speed:has(select:focus:not(:focus-visible)), .listen .seek:has(input:focus:not(:focus-visible)) { outline:0; }
 .listen .fault { font-size:.9rem; margin:0 0 .75rem; }
 .listen .fault a { text-decoration:underline; }
+.listen-platforms { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0 .75rem; margin:-.5rem 0 .45rem; color:var(--muted); font-size:.8125rem; line-height:1.5; }
+.listen-links { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0 1.5rem; }
+.listen-links a { position:relative; display:inline-flex; align-items:center; min-height:2.25rem; color:var(--gold-text); font-weight:500; text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:.25em; }
+.listen-links a + a::before { content:""; position:absolute; left:calc(-.75rem - 1.5px); width:3px; height:3px; border-radius:50%; background:var(--gold); }
+.listen-links a:is(:hover,:focus-visible) { color:var(--ink); text-decoration-color:currentColor; }
 
 @media(max-width:540px){
+  .listen-platforms { margin-top:.125rem; }
+  .listen-links a { min-height:2.75rem; }
   .listen #toggle { gap:11px; }
   .listen .disc { height:44px; width:44px; }
   .listen #action { font-size:.90625rem; }

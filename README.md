@@ -60,6 +60,8 @@ Les huit premiers textes proviennent des publications publiques de Charles sur L
 
 Placer le MP3 final dans `assets/passage/audio/<slug>.mp3`. Le nom reprend exactement l’identifiant de l’article. Le générateur insère le lecteur entre le chapô et l’image uniquement pour cet article. La lecture démarre à la demande. Les commandes natives restent disponibles sans JavaScript.
 
+Après diffusion, ajouter les liens directs de l’épisode dans `podcast_links` dans `content/editions.json`, comme pour `le-passage-a-2027`. Seules les plateformes renseignées apparaissent alors sous le lecteur. Sans ces liens, le lecteur invite à retrouver l’émission. Les logos du pied de page renvoient toujours aux pages de l’émission définies dans `PODCASTS` dans `scripts/build.py`.
+
 Pour afficher la forme d’onde et la durée sans précharger le MP3, exécuter `python3 scripts/waveform.py assets/passage/audio/<slug>.mp3` avec FFmpeg installé. Conserver le fichier JSON produit à côté du MP3 et le recalculer si le son change. En son absence, le lecteur présente une barre de progression simple.
 
 Régénérer le site et lancer les contrôles ci-dessus. Publier la piste avec l’article, en tenant compte des conditions de diffusion de la voix utilisée. Les fichiers du dépôt public sont accessibles dès leur envoi.

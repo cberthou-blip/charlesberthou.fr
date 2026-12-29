@@ -24,6 +24,11 @@ REDIRECTS = {**{path: '/' for path in LEGACY}, 'outils-ia': '/ressources/',
              'outils-ia/cas-usage': '/ressources/', 'blog': '/articles/'}
 AUTHOR_ID = articles.SITE_URL + '/#author'
 WEBSITE_ID = articles.SITE_URL + '/#website'
+PODCASTS = {
+    'spotify': ('Spotify', 'https://open.spotify.com/show/0psMYwaLxfeGUb0gXLTlyd'),
+    'applepodcasts': ('Apple Podcasts', 'https://podcasts.apple.com/fr/podcast/le-passage-ia/id6853693508'),
+    'deezer': ('Deezer', 'https://www.deezer.com/fr/show/1003944451'),
+}
 
 
 def linkedin_url(value):
@@ -45,6 +50,27 @@ def asset(path):
 def date_label(value):
     d = date.fromisoformat(value)
     return f'{d.day} {MONTHS[d.month - 1]} {d.year}'
+
+
+def podcast_links(episode=None, *, icons=False):
+    """Les lecteurs sans épisode distribué proposent les pages de l’émission."""
+    if episode is not None and (not isinstance(episode, dict) or episode.keys() - PODCASTS.keys()):
+        raise ValueError('Plateforme de podcast inconnue')
+    sprite = asset('/assets/passage/podcasts.svg') if icons else None
+    links = []
+    for key, (name, show_url) in PODCASTS.items():
+        if episode and key not in episode:
+            continue
+        url = episode[key] if episode else show_url
+        if not isinstance(url, str) or not url.startswith('https://' + urlsplit(show_url).netloc + '/'):
+            raise ValueError('Adresse de podcast invalide pour ' + name)
+        label = f'Le Passage IA sur {name}'
+        attrs = f'aria-label="{label}" title="{label}" ' if icons else ''
+        content = (f'<svg aria-hidden="true" focusable="false" width="22" height="22" fill="currentColor">'
+                   f'<use href="{sprite}#{key}"/></svg>') if icons else name
+        links.append(f'<a href="{escape(url)}" {attrs}target="_blank" rel="noopener noreferrer" '
+                     f'aria-describedby="podcast-note">{content}</a>')
+    return ''.join(links)
 
 
 def article_audio(edition):
@@ -72,7 +98,10 @@ def article_audio(edition):
             raise ValueError('Forme d’onde invalide : ' + slug)
     minutes, seconds = divmod(round(duration), 60)
     template = Template((ROOT / 'templates/article-audio.html').read_text(encoding='utf-8'))
+    episode = edition.get('podcast_links')
     return '\n' + template.substitute(
+        podcast_label='Écouter aussi sur' if episode else 'Retrouver le podcast sur',
+        podcast_links=podcast_links(episode),
         title=escape(edition.get('audio_title', edition['title'])), src=escape(src), duration=duration,
         stamp=f'{minutes} min {seconds} s' if duration else '',
         peaks=','.join(map(str, peaks)), preload='none' if duration else 'metadata').rstrip()
@@ -193,7 +222,7 @@ def render_page(content, *, head, title, description, canonical, robots,
         share_image=escape(articles.SITE_URL + (edition['image']['src'] if edition else '/assets/passage/partage.jpg')),
         share_image_alt=escape(edition['alt'] if edition else 'Un passage entre l’histoire du travail et le monde numérique'),
         extra_meta=f'<meta property="article:published_time" content="{edition["date"]}">\n<meta property="article:modified_time" content="{edition["integrated"]}">\n<meta property="article:author" content="{escape(author["url"])}">' if edition else '',
-        footer_subscribe=link(newsletter, 'S’abonner'))
+        footer_subscribe=link(newsletter, 'S’abonner'), podcast_icons=podcast_links(icons=True))
 
 
 def build():
