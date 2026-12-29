@@ -1,11 +1,27 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-29",
   "newsletter_url": "https://www.linkedin.com/newsletters/le-passage-ia-7476925573986988032",
   "author": {
     "name": "Charles Berthou",
     "url": "https://fr.linkedin.com/in/charlesberthou"
   },
   "editions": [
+    {
+      "slug": "le-passage-a-2027",
+      "title": "Le passage à 2027",
+      "date": "2026-12-29",
+      "theme": "IA & société",
+      "summary": "Il y a quatre ans, nous nous demandions ce que l’intelligence artificielle allait changer dans nos vies. Nous avions peut-être sous-estimé ce qu’elle allait changer dans le travail de ses propres concepteurs. Voilà pourquoi tout pourrait s’accélérer en 2027.",
+      "alt": "À sa table, un homme dessine une main mécanique qui, crayon en main, esquisse à son tour une autre main sur un plan bleu.",
+      "image": {
+        "src": "/assets/passage/le-passage-a-2027.webp",
+        "width": 1672,
+        "height": 941
+      },
+      "body": "articles/le-passage-a-2027.html",
+      "audio_title": "Le passage à 2027 · Podcast à deux voix avec NotebookLM",
+      "integrated": "2026-12-29"
+    },
     {
       "slug": "cest-lintention-qui-compte",
       "title": "C’est l’intention qui compte…",

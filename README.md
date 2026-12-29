@@ -1,6 +1,6 @@
 # Le Passage IA · lepassageia.fr
 
-Site éditorial statique de Charles Berthou, publié sur GitHub Pages depuis `main`. Il réunit neuf articles complets, dix guides d’usage de l’IA et sept astuces. La newsletter reste disponible sur LinkedIn.
+Site éditorial statique de Charles Berthou, publié sur GitHub Pages depuis `main`. Il réunit dix articles complets, dix guides d’usage de l’IA et sept astuces. La newsletter reste disponible sur LinkedIn.
 
 ## Structure
 
