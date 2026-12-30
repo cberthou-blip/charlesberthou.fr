@@ -6,7 +6,21 @@ Les articles complets du Passage IA sont lisibles sur ce site. L’abonnement à
 
 - [Tous les articles](https://lepassageia.fr/articles/)
 - [Newsletter Le Passage IA](https://www.linkedin.com/newsletters/le-passage-ia-7476925573986988032)
-- [Charles Berthou](https://fr.linkedin.com/in/charlesberthou)
+- [À propos de Charles Berthou](https://lepassageia.fr/a-propos/)
+- [Charles Berthou sur LinkedIn](https://fr.linkedin.com/in/charlesberthou)
+
+## Articles
+
+- [Le passage à 2027](https://lepassageia.fr/articles/le-passage-a-2027/)
+- [C’est l’intention qui compte…](https://lepassageia.fr/articles/cest-lintention-qui-compte/)
+- [Fumer en attendant que l’IA guérisse le cancer](https://lepassageia.fr/articles/fumer-en-attendant-que-lia-guerisse-le-cancer/)
+- [Le confort d’avoir raison](https://lepassageia.fr/articles/le-confort-davoir-raison/)
+- [Le travail vaut-il encore la peine ?](https://lepassageia.fr/articles/travail/)
+- [« On n’arrête pas le progrès », n’est-ce pas ?](https://lepassageia.fr/articles/progres/)
+- [Qui regarde encore le compteur ?](https://lepassageia.fr/articles/compteur/)
+- [L’intelligence a soif : ce que l’IA vaut en eau](https://lepassageia.fr/articles/eau/)
+- [L’humanité a toujours tremblé devant sa propre lumière](https://lepassageia.fr/articles/humanite/)
+- [IA en entreprise : hâtez-vous lentement](https://lepassageia.fr/articles/entreprise/)
 
 ## Ressources
 
@@ -787,6 +801,14 @@ Après un premier cycle réussi, propose séparément une tâche hebdomadaire. P
 Conseil
 Commencez par une semaine complète. Les corrections apportées à ce premier cycle seront plus utiles qu’une longue liste de préférences supposées.
 
+Questions fréquentes
+
+Puis-je préparer ma liste sans connecter mon drive ?
+Oui. Indiquez les repas à prévoir, le nombre de convives et les produits disponibles. Demandez une liste par rayon, puis faites vos achats comme d’habitude.
+
+Comment éviter de racheter ce qui reste dans les placards ?
+Distinguez les achats passés du stock actuel. Un ticket mentionne par exemple six œufs. Si vous en avez utilisé quatre, indiquez les deux restants avant le calcul des quantités.
+
 ### Écrire une mémoire familiale
 
 Source : https://lepassageia.fr/ressources/transmettre-memoire-familiale/
@@ -867,6 +889,14 @@ Livre le manuscrit modifiable, le PDF, l’index des sources et le tableau de co
 Conseil
 Gardez les témoignages dans leur forme d’origine. Une hésitation, une expression ou un détail peut avoir autant de valeur pour la famille que le récit final.
 
+Questions fréquentes
+
+Par où commencer si je n’ai que quelques photos ?
+Choisissez une photo et notez ce que vous savez du lieu, de la date et des personnes. Demandez à l’IA de préparer trois questions pour un témoin de la scène.
+
+Comment raconter deux souvenirs contradictoires ?
+Conservez les deux récits avec leur provenance. Si aucun document ne permet de trancher, attribuez chaque version à son témoin et laissez la date ou le détail en suspens.
+
 ### Créer une bande dessinée
 
 Source : https://lepassageia.fr/ressources/creer-bande-dessinee-ia/
@@ -939,6 +969,14 @@ Commence par les questions manquantes et le synopsis. Attends sa validation avan
 
 Conseil
 Validez une première planche jusqu’au lettrage avant de produire les suivantes. Elle révélera les difficultés que le scénario seul ne permet pas de voir.
+
+Questions fréquentes
+
+Comment garder un personnage reconnaissable d’une case à l’autre ?
+Préparez une fiche avec ses traits, ses vêtements et quelques vues de référence. Testez deux scènes sous des angles différents avant de lancer une planche complète.
+
+Peut-on corriger une réplique sans refaire le dessin ?
+Oui, si vous avez gardé le lettrage sur un calque distinct. Conservez le fichier de composition, changez la réplique puis vérifiez la taille de la bulle avant l’export.
 
 ### Réduire ses dépenses d’énergie
 
@@ -1020,6 +1058,14 @@ Commence par rapprocher les factures et signaler les périodes manquantes. Livre
 Conseil
 Comparez toujours le coût annuel complet. Une mensualité plus faible peut simplement déplacer une partie de la dépense vers la régularisation.
 
+Questions fréquentes
+
+Mes mensualités suffisent-elles pour comparer deux offres ?
+Les mensualités peuvent reposer sur des estimations différentes. Relevez les kilowattheures facturés sur une même période et le coût de l’abonnement pour chaque offre.
+
+Comment vérifier l’économie annoncée par l’IA ?
+Demandez le détail du calcul ligne par ligne. Reprenez un mois à la main avec la grille tarifaire datée, puis comparez le résultat à la facture correspondante.
+
 ### Organiser un séjour en famille
 
 Source : https://lepassageia.fr/ressources/experiences-familiales-sur-mesure/
@@ -1091,6 +1137,14 @@ Une fois le profil validé, propose trois journées différentes et explique pou
 
 Conseil
 Après chaque journée, indiquez simplement ce qui a plu et ce qui a pesé. Ces retours rendent les propositions suivantes plus justes.
+
+Questions fréquentes
+
+Comment préparer une journée pour des enfants d’âges différents ?
+Précisez le temps de marche acceptable et les envies de chacun. Demandez une sortie commune avec une boucle courte et une prolongation facultative au même endroit.
+
+Que faire si la pluie change le programme ?
+Gardez les réservations fixes et demandez une activité couverte près de la sortie prévue. Vérifiez les horaires du jour et les places disponibles auprès du lieu avant de partir.
 
 ### Créer son assistant santé
 
@@ -1176,6 +1230,14 @@ Commence par inventorier les pièces et relever ce qui manque, puis attends ma c
 Conseil
 Gardez la synthèse courte et joignez les pièces de référence. Le médecin doit pouvoir retrouver rapidement ce qui est observé, ce qui a changé et ce qui reste à comprendre.
 
+Questions fréquentes
+
+Comment essayer avec un minimum de données personnelles ?
+Commencez par une liste de questions ou un exemple fictif. Vous pouvez préparer une trame de rendez-vous sans transmettre votre dossier médical.
+
+Que relire avant de montrer la synthèse au médecin ?
+Vérifiez les dates, les unités et les valeurs sur chaque document original. Distinguez vos observations des hypothèses et gardez les points incertains sous forme de questions pour le médecin.
+
 ### Piloter le budget et le patrimoine du foyer
 
 Source : https://lepassageia.fr/ressources/comprendre-finances-foyer/
@@ -1256,6 +1318,14 @@ Demandez quelle hypothèse change le plus la conclusion. C’est souvent cette d
 
 [Repères de l’ESMA sur l’IA et l’investissement](https://www.esma.europa.eu/document/warning-use-ai-investing)
 
+Questions fréquentes
+
+Faut-il transmettre tous ses relevés pour commencer ?
+Vous pouvez commencer avec des totaux par catégorie sur un mois. Utilisez des libellés génériques et retirez les identifiants de compte si vous préparez un extrait.
+
+Pourquoi le total des dépenses paraît-il trop élevé ?
+Vérifiez si un virement entre deux comptes du foyer a été compté comme une dépense ou si les paiements par carte et leur prélèvement mensuel figurent tous les deux dans le total.
+
 ### Créer son application
 
 Source : https://lepassageia.fr/ressources/creer-application-personnelle/
@@ -1335,6 +1405,14 @@ Distingue code produit, tests exécutés, compilation réussie et installation v
 
 Conseil
 Faites essayer très tôt les trois actions essentielles avec quelques éléments familiers. Les besoins apparaissent plus clairement dans l’usage que dans une liste de fonctions.
+
+Questions fréquentes
+
+Quelle première fonction demander à l’IA ?
+Choisissez une action que vous pourrez vérifier de bout en bout. Pour une collection, ajoutez un titre, fermez l’application puis cherchez ce titre après la réouverture.
+
+Comment vérifier que mes données restent récupérables ?
+Exportez quelques fiches d’essai, restaurez-les dans une copie vide puis comparez les champs et les images aux originaux. Gardez le fichier exporté hors de l’application.
 
 ### Mettre ses décisions à l’épreuve
 
@@ -1417,6 +1495,14 @@ Commence par le dossier neutre et attends mes corrections avant le débat. Prés
 Conseil
 Demandez quel fait ferait changer la conclusion, puis vérifiez-le. La qualité du débat se mesure aux objections traitées et aux décisions qu’il permet de préciser.
 
+Questions fréquentes
+
+Cinq rôles donnent-ils cinq avis indépendants ?
+Les cinq rôles sont joués par le même modèle. Ils peuvent donc partager une erreur. Identifiez l’hypothèse commune et vérifiez-la auprès d’une source extérieure.
+
+Comment savoir si ma préférence influence la réponse ?
+Présentez les mêmes faits dans une autre conversation en gardant votre préférence pour vous. Comparez les objections et les critères retenus dans les deux réponses.
+
 ### Déléguer le suivi de ses mails
 
 Source : https://lepassageia.fr/ressources/intermediaire-ia-pour-mes-mails/
@@ -1491,6 +1577,14 @@ Commence sur un seul dossier : propose le périmètre, le comparatif et un premi
 
 Conseil
 Conservez une fiche de dossier avec les critères, les documents et les décisions prises. Elle permet à l’assistant de préparer la réponse suivante avec le contexte utile.
+
+Questions fréquentes
+
+Puis-je essayer sans donner accès à ma messagerie ?
+Oui. Copiez un échange après avoir masqué les informations personnelles. Demandez un résumé, les points sans réponse et un brouillon à relire.
+
+Comment retrouver l’origine d’une information dans un long fil ?
+Demandez pour chaque affirmation la date du message, le nom de la pièce jointe et le passage concerné. Si deux versions divergent, ouvrez les deux documents avant de répondre.
 
 ### Conserver le contexte utile
 

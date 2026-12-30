@@ -244,3 +244,6 @@ em { font-weight: 400; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+.about-body { margin-top: 1.75rem; }
+.article-body.about-body > p:last-child { color: inherit; font-size: inherit; }

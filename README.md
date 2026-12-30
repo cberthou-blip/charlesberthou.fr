@@ -115,4 +115,12 @@ Les migrations explicites sont définies dans `REDIRECTS` : `/blog/` rejoint `/a
 
 Une adresse inconnue conserve une vraie réponse HTTP 404. Aucun script ne renvoie arbitrairement les anciens chemins d’articles vers l’accueil. Les pages retirées sans équivalent ne doivent pas être déclarées « corrigées » dans Search Console uniquement pour effacer un signalement.
 
-Après une publication importante, vérifier le sitemap dans la propriété Search Console `sc-domain:lepassageia.fr`, puis inspecter les nouvelles pages prioritaires. Les rapports et l’indexation se mettent à jour avec un délai propre à Google.
+Après une publication importante, vérifier le sitemap dans la propriété Search Console `https://lepassageia.fr/`, puis inspecter les nouvelles pages prioritaires. Les rapports et l’indexation se mettent à jour avec un délai propre à Google.
+
+## Pages et recherche
+
+Les champs facultatifs `meta_title` et `meta_description` précisent le titre HTML et la description. Le titre de lecture reste indépendant. Les liens entre textes et guides utilisent `related_guide` dans les éditions et `related_article` dans les guides. Les entrées `faq` des guides illustrés contiennent une question et sa réponse, reprises dans le HTML, le JSON-LD et le texte intégral. La page À propos est générée depuis `templates/about.html`.
+
+## IndexNow
+
+Le fichier de validation public IndexNow doit rester à la racine. Après une publication sur main, le workflow vérifie en ligne les pages modifiées et le sitemap avant de signaler les changements. Pour contrôler manuellement la sélection, exécuter `python3 scripts/indexnow.py --before SHA_AVANT_PUBLICATION`, avec le SHA complet. Seul `--send` effectue un envoi. Sans révision de départ, la sélection couvre le sitemap complet. Une réponse HTTP 200 ou 202 ne garantit pas une indexation.

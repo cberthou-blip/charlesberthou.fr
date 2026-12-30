@@ -169,3 +169,11 @@ dd { margin: 0; }
   .guide-hero, .guide-method { display: block; }
   details::details-content { content-visibility: visible; }
 }
+
+.guide-reading { margin-top: 1.5rem; line-height: 1.55; }
+.guide-reading .eyebrow { color: var(--gold-text); }
+.guide-reading a { display: inline-block; padding-block: .5rem; text-decoration: underline; text-underline-offset: .22em; }
+.guide-reading a:hover { color: var(--gold-text); }
+.guide-questions { margin-top: 2rem; }
+.guide-questions .eyebrow { color: var(--gold-text); }
+.guide-questions details[open] > p { padding-top: .6rem; }

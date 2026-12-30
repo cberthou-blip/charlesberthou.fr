@@ -1,0 +1,23 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - '**/index.html'
+      - 'sitemap.xml'
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Vérifier les pages en ligne et signaler les changements
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 scripts/indexnow.py --before "$BEFORE" --wait 480 --send

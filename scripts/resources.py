@@ -9,7 +9,7 @@ from resource_icons import ICONS, render_icon
 from site_config import SITE_URL
 
 RESOURCE_URL = SITE_URL + '/ressources/'
-RESOURCE_DESCRIPTION = 'Des usages réels de l’IA, du projet au résultat : courses, livre, énergie, mails et applications. Modes d’emploi et prompts de Charles Berthou.'
+RESOURCE_DESCRIPTION = 'Préparer les menus, écrire un livre ou créer une application avec l’IA. Retrouvez les étapes, les précautions et les prompts de chaque guide.'
 USAGE_TOPICS = (
     ('quotidien', 'Simplifier ses tâches et démarches'),
     ('creation', 'Créer des contenus et des outils'),
@@ -126,8 +126,21 @@ def validate(data, root):
                 text(item[field], field)
         if 'short_title' in item:
             text(item['short_title'], 'short_title')
-        if 'meta_description' in item:
-            text(item['meta_description'], 'meta_description')
+        for field in ('meta_description', 'meta_title', 'related_article'):
+            if field in item:
+                text(item[field], field)
+        if 'faq' in item:
+            if not item.get('cover') or not item['faq']:
+                raise ValueError('Questions sans guide illustré : ' + slug)
+            questions = set()
+            for qa in items(item['faq'], 'faq'):
+                if not isinstance(qa, dict):
+                    raise ValueError('Question invalide : ' + slug)
+                question = text(qa.get('question'), 'question')
+                text(qa.get('answer'), 'answer')
+                if question in questions:
+                    raise ValueError('Question en double : ' + slug)
+                questions.add(question)
         if 'experience' in item:
             text(item['experience'], 'experience')
         if kind == 'astuce':
@@ -227,6 +240,16 @@ def render_links(links):
         for doc in links) + '</ul>'
 
 
+def render_faq(item):
+    if not item.get('faq'):
+        return ''
+    rows = ''.join(
+        f'<details id="question-{i}"><summary>{escape(qa["question"])}</summary>'
+        f'<p>{escape(qa["answer"])}</p></details>' for i, qa in enumerate(item['faq'], 1))
+    return ('<section class="guide-notes guide-questions" aria-labelledby="questions">'
+            '<h3 class="eyebrow" id="questions">Questions fréquentes</h3>' + rows + '</section>')
+
+
 def render_illustrated(item, asset, template, byline, number, total):
     """Le texte, les étapes et la copie utilisent la même source que le guide classique."""
     guide, cover, prompt = item['guide'], item['cover'], item['prompts'][0]
@@ -255,7 +278,7 @@ def render_illustrated(item, asset, template, byline, number, total):
         checks_title=escape(cover['checks_title']), links=render_links(item.get('links')),
         extension_title=escape(guide.get('extension_title', 'Pour poursuivre') if extension else 'Mon conseil'),
         extension=f'\n    <p>{escape(extension)}</p>' if extension else '', tip=escape(item['tips'][0]),
-        prompt_title=escape(prompt['title']), prompt=escape(prompt['text']), byline=byline)
+        prompt_title=escape(prompt['title']), prompt=escape(prompt['text']), byline=byline, faq=render_faq(item))
 
 
 def render_resource(item, asset, standalone=False, byline=''):
@@ -403,6 +426,9 @@ def render_text(item):
         sections.append('Conseil\n' + '\n'.join(item['tips']))
     for link in item.get('links', []):
         sections.append(f'[{link["label"]}]({link["url"]})')
+    if item.get('faq'):
+        sections.append('Questions fréquentes')
+        sections.extend(qa['question'] + '\n' + qa['answer'] for qa in item['faq'])
     return '\n\n'.join(sections)
 
 

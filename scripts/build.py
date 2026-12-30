@@ -24,6 +24,8 @@ REDIRECTS = {**{path: '/' for path in LEGACY}, 'outils-ia': '/ressources/',
              'outils-ia/cas-usage': '/ressources/', 'blog': '/articles/'}
 AUTHOR_ID = articles.SITE_URL + '/#author'
 WEBSITE_ID = articles.SITE_URL + '/#website'
+ABOUT_URL = articles.SITE_URL + '/a-propos/'
+ABOUT_UPDATED = date(2026, 12, 30)
 PODCASTS = {
     'spotify': ('Spotify', 'https://open.spotify.com/show/0psMYwaLxfeGUb0gXLTlyd'),
     'applepodcasts': ('Apple Podcasts', 'https://podcasts.apple.com/fr/podcast/le-passage-ia/id6853693508'),
@@ -190,7 +192,7 @@ def render_resources_feature(usages):
 
 def render_page(content, *, head, title, description, canonical, robots,
                 author, newsletter, year, schema=None, scripts='', resource_page=False,
-                article_section=None, edition=None, guide_back=''):
+                article_section=None, edition=None, guide_back='', search_title=None):
     if schema is not None:
         graph = schema.get('@graph', [{key: value for key, value in schema.items() if key != '@context'}])
         for node in graph:
@@ -200,7 +202,8 @@ def render_page(content, *, head, title, description, canonical, robots,
         graph += [
             {'@type': 'WebSite', '@id': WEBSITE_ID, 'url': articles.SITE_URL + '/',
              'name': 'Le Passage IA', 'inLanguage': 'fr-FR', 'publisher': {'@id': AUTHOR_ID}},
-            {'@type': 'Person', '@id': AUTHOR_ID, **author, 'sameAs': [author['url']]},
+            {'@type': 'Person', '@id': AUTHOR_ID, 'name': author['name'], 'url': ABOUT_URL,
+             'sameAs': [author['profile']]},
         ]
         schema = {'@context': 'https://schema.org', '@graph': graph}
     structured = '' if schema is None else '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
@@ -214,6 +217,8 @@ def render_page(content, *, head, title, description, canonical, robots,
                                   f'  <a href="/ressources/"{resources_current}>Ressources</a>')
     return Template((ROOT / 'templates/page.html').read_text(encoding='utf-8')).substitute(
         head=head, title=escape(title), description=escape(description),
+        search_title=escape(search_title or title),
+        about_current=' aria-current="page"' if canonical == ABOUT_URL else '',
         header_class=' editorial-header' if editorial else '', brand=brand, brand_label=brand_label,
         canonical=escape(canonical), robots=robots, structured_data=structured,
         scripts=scripts, content=content, author_name=escape(author['name']), year=year,
@@ -232,8 +237,8 @@ def build():
     resources_updated, published = resources.validate(resource_data, ROOT)
     site_updated = max(updated, resources_updated)
     newsletter = linkedin_url(data['newsletter_url'])
-    author = {'@id': AUTHOR_ID, **data['author']}
-    linkedin_url(author['url'])
+    profile = linkedin_url(data['author']['url'])
+    author = {'@id': AUTHOR_ID, 'name': data['author']['name'], 'url': ABOUT_URL}
     editions = data['editions']
     if not editions:
         raise ValueError('Au moins un article est nécessaire')
@@ -264,7 +269,8 @@ def build():
     latest = visible[0]
     usages = resources.ordered_usages(published)
     guides_by_slug = {item['slug']: item for item in usages}
-    site_description = 'Des réflexions sur l’intelligence artificielle, le travail et la société, et des usages expliqués pas à pas. Articles et ressources de ' + author['name'] + '.'
+    by_slug = {e['slug']: e for e in editions}
+    site_description = 'Comment l’intelligence artificielle change-t-elle nos métiers et notre quotidien ? Articles, podcasts et guides pratiques de Charles Berthou.'
     head = f'''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102f38">
@@ -291,10 +297,22 @@ def build():
         cards='\n'.join(render_card(e, bodies[e['slug']]['minutes']) for e in visible[1:]),
         all_editions=f'<a class="text-link" href="/articles/">Tous les articles {INTERNAL_ARROW}</a>',
         resources_feature=render_resources_feature(usages))
-    common = dict(head=head, author=author, newsletter=newsletter, year=site_updated.year)
+    common = dict(head=head, author={**author, 'profile': profile}, newsletter=newsletter, year=site_updated.year)
+    about_text = Template((ROOT / 'templates/about.html').read_text(encoding='utf-8')).substitute(
+        author_name=escape(author['name']), profile=link(profile, 'Charles Berthou sur LinkedIn'))
+    about = render_page(about_text, **common, canonical=ABOUT_URL,
+        title='À propos de Charles Berthou | Le Passage IA',
+        description='Charles Berthou présente Le Passage IA, ses articles sur la transformation des métiers et ses expériences avec l’intelligence artificielle au quotidien.',
+        robots='index, follow, max-image-preview:large',
+        schema={'@type': 'ProfilePage', '@id': ABOUT_URL + '#page', 'url': ABOUT_URL,
+                'name': 'À propos de Charles Berthou', 'inLanguage': 'fr-FR',
+                'mainEntity': {'@id': AUTHOR_ID}, 'isPartOf': {'@id': WEBSITE_ID}})
     guide_common = {**common, 'head': head + f'\n<link rel="stylesheet" href="{asset("/assets/passage/resources-layout.css")}">'}
     catalog_common = {**common, 'head': head + f'\n<link rel="stylesheet" href="{asset("/assets/passage/resources-catalog.css")}">'}
-    page = render_page(content, **common,
+    validation = '<meta name="msvalidate.01" content="E3AF9FF4F06C8C17588C493CBC889ED4">'
+    home = {**common, 'head': head + '\n' + validation}
+    page = render_page(content, **home,
+        search_title='Le Passage IA | Articles et guides sur l’intelligence artificielle',
         title='Le Passage IA | ' + author['name'],
         description=site_description,
         canonical=articles.SITE_URL + '/', robots='index, follow, max-image-preview:large', schema=schema)
@@ -302,6 +320,7 @@ def build():
         resources_nav=resources.catalog_nav(published),
         resources_content=resources.render_collection(published, asset))
     resource_page = render_page(resource_content, **catalog_common,
+        search_title='Guides pratiques et prompts pour utiliser l’IA | Le Passage IA',
         title='Ressources IA : modes d’emploi et prompts | Le Passage IA',
         description=resources.RESOURCE_DESCRIPTION if published else 'Les ressources du Passage IA sont en préparation : usages personnels de l’IA, prompts et conseils de Charles Berthou.',
         canonical=resources.RESOURCE_URL,
@@ -326,7 +345,12 @@ def build():
         else:
             body = back_link + '\n ' + resources.render_resource(item, asset, standalone=True, byline=byline)
             layout = guide_common
-        guide_content = guide_template.substitute(
+        reading = ''
+        if item.get('related_article'):
+            related_article = by_slug[item['related_article']]
+            reading = ('<aside class="guide-reading"><p class="eyebrow">À lire aussi</p>'
+                       f'<a href="{articles.path(related_article)}">{escape(related_article["title"])} {INTERNAL_ARROW}</a></aside>')
+        guide_content = guide_template.substitute(reading=reading,
             slug=item['slug'], guide_content=body,
             next_url=resources.path(following), next_title=escape(following.get('short_title', following['title'])))
         guide_schema = {'@context': 'https://schema.org', '@graph': [
@@ -339,12 +363,23 @@ def build():
                 {'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': articles.SITE_URL + '/'},
                 {'@type': 'ListItem', 'position': 2, 'name': 'Ressources', 'item': resources.RESOURCE_URL},
                 {'@type': 'ListItem', 'position': 3, 'name': item['title'], 'item': url}]}]}
+        guide_node = guide_schema['@graph'][0]
+        guide_node.update(genre='Guide pratique', isAccessibleForFree=True)
+        if item.get('cover'):
+            guide_node.update(image=articles.SITE_URL + item['cover']['src'], name=item['catalog_title'])
+        if item.get('faq'):
+            guide_node['hasPart'] = [
+                {'@type': 'Question', '@id': url + f'#question-{n}', 'name': qa['question'],
+                 'acceptedAnswer': {'@type': 'Answer', 'text': qa['answer']}}
+                for n, qa in enumerate(item['faq'], 1)]
+        if item.get('related_article'):
+            guide_node['mentions'] = {'@id': articles.SITE_URL + articles.path(related_article) + '#article'}
         guide_pages[resources.path(item).lstrip('/') + 'index.html'] = render_page(
             guide_content, **layout, title=(item['catalog_title'] if item.get('cover') else item['title']) + ' | Le Passage IA',
-            description=item.get('meta_description', item['summary']), canonical=url,
+            search_title=item.get('meta_title'), description=item.get('meta_description', item['summary']), canonical=url,
             robots='index, follow, max-image-preview:large', schema=guide_schema, resource_page=True,
             scripts=f'<script src="{asset("/assets/passage/resources.js")}" defer></script>')
-    archive_description = 'Tous les articles du Passage IA, par Charles Berthou : intelligence artificielle, travail, société, progrès et responsabilité.'
+    archive_description = 'Travail, santé, environnement et vie quotidienne. Lisez les articles de Charles Berthou sur l’IA et retrouvez les épisodes disponibles en podcast.'
     archive_schema = {
         '@context': 'https://schema.org', '@type': 'CollectionPage',
         'name': 'Articles | Le Passage IA', 'url': articles.ARCHIVE_URL,
@@ -356,6 +391,7 @@ def build():
     archive_content = Template((ROOT / 'templates/articles.html').read_text(encoding='utf-8')).substitute(
         cards='\n'.join(render_card(e, bodies[e['slug']]['minutes'], 'h2') for e in editions))
     archive_page = render_page(archive_content, **common, title='Articles | Le Passage IA',
+        search_title='Articles sur l’IA, le travail et la société | Le Passage IA',
         description=archive_description, canonical=articles.ARCHIVE_URL,
         robots='index, follow, max-image-preview:large', schema=archive_schema, article_section='page')
     article_pages = {}
@@ -406,13 +442,35 @@ def build():
                 {'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': articles.SITE_URL + '/'},
                 {'@type': 'ListItem', 'position': 2, 'name': 'Articles', 'item': articles.ARCHIVE_URL},
                 {'@type': 'ListItem', 'position': 3, 'name': e['title'], 'item': url}]}]}
+        article = article_schema['@graph'][0]
+        article.update(articleSection=e['theme'], publisher={'@id': AUTHOR_ID},
+                       isAccessibleForFree=True, timeRequired=f'PT{body["minutes"]}M')
+        if related:
+            article['mentions'] = {'@id': resources.public_url(related) + '#guide'}
+        if e.get('sources'):
+            article['citation'] = [{'@type': 'CreativeWork', 'url': ref['url'], 'name': ref['title']}
+                                   for ref in e['sources']]
         if player:
-            article_schema['@graph'][0]['audio'] = {
+            article['audio'] = {
+                '@id': url + '#audio',
                 '@type': 'AudioObject', 'name': e.get('audio_title', e['title']),
                 'contentUrl': articles.SITE_URL + asset(f'/assets/passage/audio/{e["slug"]}.mp3'),
                 'encodingFormat': 'audio/mpeg', 'inLanguage': 'fr-FR'}
+            wave = ROOT / 'assets/passage/audio' / (e['slug'] + '.json')
+            if wave.exists():
+                duration = json.loads(wave.read_text(encoding='utf-8'))['duration']
+                article['audio']['duration'] = f'PT{round(duration)}S'
+            if e.get('podcast_links'):
+                episode = {'@type': 'PodcastEpisode', '@id': url + '#episode', 'url': url,
+                           'name': e['title'], 'inLanguage': 'fr-FR', 'author': {'@id': AUTHOR_ID},
+                           'associatedMedia': {'@id': url + '#audio'}, 'isBasedOn': {'@id': article['@id']},
+                           'sameAs': list(e['podcast_links'].values()),
+                           'partOfSeries': {'@type': 'PodcastSeries', '@id': articles.SITE_URL + '/#podcast',
+                                            'name': 'Le Passage IA', 'sameAs': [u for _, u in PODCASTS.values()]}}
+                article_schema['@graph'].append(episode)
         article_pages[articles.path(e).lstrip('/') + 'index.html'] = render_page(article_content, **article_common,
-            title=e['title'] + ' | Le Passage IA', description=e['summary'], canonical=url,
+            title=e['title'] + ' | Le Passage IA', search_title=e.get('meta_title'),
+            description=e.get('meta_description', e['summary']), canonical=url,
             robots='index, follow, max-image-preview:large', schema=article_schema,
             article_section='location', edition=e)
     sitemap_entries = [(articles.SITE_URL + '/', site_updated), (articles.ARCHIVE_URL, updated)]
@@ -422,6 +480,7 @@ def build():
         sitemap_entries.append((resources.RESOURCE_URL, max(catalog_updated, resources_updated)))
         sitemap_entries += [(resources.public_url(item), date.fromisoformat(item['updated']) if 'updated' in item else resources_updated)
                             for item in usages]
+    sitemap_entries.append((ABOUT_URL, ABOUT_UPDATED))
     llms = f'''# Le Passage IA
 
 > Les articles et les usages de l’IA de {author['name']}, sur le travail, les organisations, la société et le quotidien.
@@ -430,8 +489,13 @@ Les articles complets du Passage IA sont lisibles sur ce site. L’abonnement à
 
 - [Tous les articles]({articles.ARCHIVE_URL})
 - [Newsletter Le Passage IA]({newsletter})
-- [{author['name']}]({author['url']})
+- [À propos de {author['name']}]({ABOUT_URL})
+- [{author['name']} sur LinkedIn]({profile})
+
+## Articles
+
 '''
+    llms += '\n'.join(f'- [{e["title"]}]({articles.SITE_URL + articles.path(e)})' for e in editions) + '\n'
     if published:
         llms += f'\n## Ressources\n\nDes modes d’emploi, outils, étapes et prompts issus de mes usages personnels de l’IA : [Ressources]({resources.RESOURCE_URL})\n'
     if published:
@@ -441,6 +505,7 @@ Les articles complets du Passage IA sont lisibles sur ce site. L’abonnement à
                       + resources_updated.isoformat() + '\n\n' + '\n\n'.join(resources.render_text(item) for item in published) + '\n') if published else ''
     outputs = {
         'index.html': page,
+        'a-propos/index.html': about,
         'articles/index.html': archive_page,
         **article_pages,
         'ressources/index.html': resource_page,
